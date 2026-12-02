@@ -1,0 +1,18 @@
+// swift-tools-version: 6.1
+import PackageDescription
+
+let package = Package(name: "LaTeX-LanguageKit", platforms: [.macOS(.v13), .iOS(.v16)],
+    products: [.library(name: "LaTeXLanguage", targets: ["LaTeXLanguage"])],
+    dependencies: [
+        .package(url: "https://github.com/hakkabon/Parser.git", .upToNextMinor(from: "0.12.1")),
+        .package(url: "https://github.com/hakkabon/Grammar.git", .upToNextMinor(from: "0.9.1")),
+        .package(url: "https://github.com/hakkabon/Lexer.git", .upToNextMinor(from: "0.9.1")),
+        .package(url: "https://github.com/hakkabon/Incremental-Parsing.git", .upToNextMinor(from: "0.33.0")),
+    ], targets: [.target(name: "LaTeXLanguage", dependencies: [
+        .product(name: "Parser", package: "Parser"),
+        .product(name: "Grammar", package: "Grammar"),
+        .product(name: "Lexer", package: "Lexer"),
+        .product(name: "IncrementalParsing", package: "Incremental-Parsing"),
+    ]),
+    .testTarget(name: "LaTeXLanguageTests", dependencies: ["LaTeXLanguage"])
+])
