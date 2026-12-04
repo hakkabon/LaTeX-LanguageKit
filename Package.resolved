@@ -1,5 +1,5 @@
 {
-  "originHash" : "56ce026a5b7f7f9f852ea0e11b1e9a71cbc66a37a9e5008f79e92b4c5cde7e8d",
+  "originHash" : "f993a90b173b0ecbad199e88c3f21caeb4b30c24d24d2213a2444eb69ecd5a8d",
   "pins" : [
     {
       "identity" : "grammar",
@@ -51,8 +51,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/hakkabon/Lexer.git",
       "state" : {
-        "revision" : "81ecdee11a9ad5d62653d6e03c4817fa3c3bb38f",
-        "version" : "0.9.1"
+        "revision" : "d194e8844b6014b278f92a4789f16cc34335956b",
+        "version" : "0.12.1"
       }
     },
     {

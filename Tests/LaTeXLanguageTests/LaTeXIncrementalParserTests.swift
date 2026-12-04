@@ -96,6 +96,24 @@ import Testing
         #expect(signature(syntax) == expected)
     }
 
+    @Test func environmentEditsAndTheirInversesMatchFreshRecovery() throws {
+        var parser = try LaTeXParser()
+        var source = "α\r\n\\begin{align}\r\nx\r\n\\end{"
+        _ = parser.parse(source)
+        // Paste an unfinished name, type its final brace, backspace, undo
+        // the deletion, then undo both the typing and the paste.
+        for (removed, inserted) in [(0, "align"), (0, "}"), (1, ""), (0, "}"), (1, ""), (5, "")] {
+            let end = source.utf16.count
+            let start = end - removed
+            source = (source as NSString).replacingCharacters(
+                in: NSRange(location: start, length: removed), with: inserted)
+            let result = parser.parse(source, edit: start..<end, replacementLength: inserted.utf16.count)
+            let expected = try fresh(source)
+            #expect(signature(result) == expected)
+            if source.hasSuffix(#"\end{align}"#) { #expect(result.repairs.isEmpty) }
+        }
+    }
+
     @Test func randomEditsMatchAFreshParse() throws {
         let fragments = [
             "{", "}", "\\begin{align}", "\\end{align}", "\\textbf{", "\\emph{", "\\frac{", "$", "$$", "\\(", "\\)",

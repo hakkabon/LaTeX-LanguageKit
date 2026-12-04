@@ -16,4 +16,4 @@ let repaired = parser.parse(source + "}", edit: end..<end, replacementLength: 1)
 
 `LaTeXLabelIndex` resolves literal labels and references within one document. Update it after parsing, using the same source and parser. A client can request a definition at a UTF-16 offset and present diagnostics for unresolved references and duplicate names.
 
-Run `swift test` to exercise recovery, checkpoint reuse, incremental equivalence and label binding. The environment-token lookbehind case is recorded as a known issue in the incremental lexer. ModEdit owns rendering, the section outline and navigation UI.
+Run `swift test` to exercise recovery, checkpoint reuse, incremental equivalence and label binding. The lexer restarts at a line boundary so completing an environment command can reclassify earlier tokens on the same line. ModEdit owns rendering, the section outline and navigation UI.
