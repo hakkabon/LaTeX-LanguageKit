@@ -83,11 +83,8 @@ import Testing
     }
 
     /// `\begin{x}` and `\end{x}` are single lexer tokens, so typing the final
-    /// `}` creates a token that starts three tokens before the edit. The
-    /// incremental lexer's restart point does not look back that far, so the
-    /// incremental token stream differs from a fresh one. This is a bug in the
-    /// Lexer package; the parser tests below avoid environments until it is
-    /// fixed. `withKnownIssue` fails loudly once it is.
+    /// `}` creates a token that starts three tokens before the edit. The lexer
+    /// restarts at the start of the edited line to catch that.
     @Test func typingTheClosingBraceOfAnEnvironmentTokenMatchesAFreshParse() throws {
         let source = "x \\end{abc"
         var parser = try LaTeXParser()
@@ -96,14 +93,12 @@ import Testing
         let edited = source + "}"
         let syntax = parser.parse(edited, edit: end..<end, replacementLength: 1)
         let expected = try fresh(edited)
-        withKnownIssue("Lexer restart does not back up over multi-token lookahead") {
-            #expect(signature(syntax) == expected)
-        }
+        #expect(signature(syntax) == expected)
     }
 
     @Test func randomEditsMatchAFreshParse() throws {
         let fragments = [
-            "{", "}", "\\textbf{", "\\emph{", "\\frac{", "$", "$$", "\\(", "\\)",
+            "{", "}", "\\begin{align}", "\\end{align}", "\\textbf{", "\\emph{", "\\frac{", "$", "$$", "\\(", "\\)",
             "\\\\", "\n", "\n\n", "x", "ab", "^2",
             "_{i}", "%c\n", "\\alpha", "😀", " ", "~", "--",
         ]

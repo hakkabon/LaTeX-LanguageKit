@@ -84,7 +84,11 @@ public struct LaTeXParser: Sendable {
         let specification = LexicalSpecification(rules: rules.enumerated().map { index, rule in
             .init(name: rule.0, matcher: .regularExpression(rule.1), priority: index)
         })
-        return try GrammarDrivenLexer(specification: specification)
+        // No rule matches across a line break, so restarting at the start of the
+        // edited line is sound. Restarting at the previous token is not:
+        // typing the final `}` of `\end{abc` creates a token that starts three
+        // tokens before the edit.
+        return try GrammarDrivenLexer(specification: specification, restartPolicy: .lineStart)
     }
 
     public init() throws {
