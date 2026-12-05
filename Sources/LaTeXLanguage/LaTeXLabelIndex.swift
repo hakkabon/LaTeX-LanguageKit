@@ -91,7 +91,7 @@ public struct LaTeXLabelIndex: Sendable {
             } else if !item.declaration && targets.count > 1 {
                 message = "Ambiguous reference ‘\(item.name)’"
             } else { return nil }
-            return .init(severity: .warning, message: message,
+            return .init(id: "latex.binding.\(item.key.lowerBound)", severity: .warning, message: message,
                          range: .init(location: item.key.lowerBound, length: item.key.count))
         }
     }

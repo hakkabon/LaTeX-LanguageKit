@@ -17,3 +17,18 @@ let repaired = parser.parse(source + "}", edit: end..<end, replacementLength: 1)
 `LaTeXLabelIndex` resolves literal labels and references within one document. Update it after parsing, using the same source and parser. A client can request a definition at a UTF-16 offset and present diagnostics for unresolved references and duplicate names.
 
 Run `swift test` to exercise recovery, checkpoint reuse, incremental equivalence and label binding. The lexer restarts at a line boundary so completing an environment command can reclassify earlier tokens on the same line. ModEdit owns rendering, the section outline and navigation UI.
+
+## Project labels and includes
+
+Retain a `LaTeXProjectSession` and call `analyze(root:source:overlays:load:)`
+with the root's current text, canonical file URLs for unsaved buffers, and a
+host file loader. The returned analysis contains diagnostics by file and
+definition locations from the same set of sources. Each update reloads include
+contents and reuses command facts for unchanged documents. Hosts should check
+that source revisions are still current before publishing a result.
+
+The project follows literal braced `\input` and `\include` arguments.
+Paths are relative to the containing file and default to the `.tex` extension.
+It diagnoses missing includes, include cycles, duplicate labels and unresolved
+or ambiguous references. Comments and verbatim examples do not add bindings.
+The project is limited to 100 distinct files and 8 MiB of decoded source.
