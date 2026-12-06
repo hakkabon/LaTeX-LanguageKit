@@ -50,3 +50,25 @@ dependency belongs to the experiment executable.
 
 See [the experiment report](Experiments/LaTeXCore/README.md) for the corpus,
 measurements and adoption findings.
+
+## Bibliographies and citations
+
+`LaTeXProjectSession` also loads literal `\bibliography{one,two}` and
+`\addbibresource[options]{file.bib}` resources relative to their containing TeX
+file. `.bib` is the default extension. BibTeX-LanguageKit owns bibliography
+syntax, entry key extraction and repairs; the project owns bindings between
+citation uses and entry declarations. Both include and bibliography sources
+share the file/byte limits. Unsaved overlays take precedence over disk contents.
+
+Supported uses are `\cite`, `\citep`, `\citet`, `\autocite`, `\textcite`,
+`\parencite` and `\nocite`, including a star, optional notes and comma-separated
+keys. Each key has its own UTF-16 range. `\nocite{*}` does not create a missing-key
+warning. Labels and citation keys occupy independent namespaces. Analysis
+reports missing resources, unresolved or ambiguous citations, and duplicate keys;
+`definition(in:at:)` navigates resource paths and individual citation keys.
+
+Unchanged bibliography analyses are reused; changed bibliographies currently
+receive a full grammar/lexical pass. Macro expansion, bibliography style
+processing, remote resources and dynamic file names are deliberately outside
+this literal source workflow. A host should retain the root project context
+when asking about documents included by another root.

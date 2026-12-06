@@ -5,6 +5,7 @@ let package = Package(name: "LaTeX-LanguageKit", platforms: [.macOS(.v13), .iOS(
     products: [.library(name: "LaTeXLanguage", targets: ["LaTeXLanguage"]),
         .executable(name: "latex-grammar-experiment", targets: ["LaTeXGrammarExperiment"])],
     dependencies: [
+        .package(url: "https://github.com/hakkabon/BibTeX-LanguageKit.git", .upToNextMinor(from: "0.1.0")),
         .package(url: "https://github.com/hakkabon/LL-Parsing.git", .upToNextMinor(from: "0.5.2")),
         .package(url: "https://github.com/hakkabon/Parser.git", .upToNextMinor(from: "0.12.1")),
         .package(url: "https://github.com/hakkabon/Grammar.git", .upToNextMinor(from: "0.9.1")),
@@ -12,6 +13,7 @@ let package = Package(name: "LaTeX-LanguageKit", platforms: [.macOS(.v13), .iOS(
         .package(url: "https://github.com/hakkabon/Incremental-Parsing.git", .upToNextMinor(from: "0.33.0")),
         .package(url: "https://github.com/hakkabon/Language-Tooling.git", .upToNextMinor(from: "0.10.2")),
     ], targets: [.target(name: "LaTeXLanguage", dependencies: [
+        .product(name: "BibTeXLanguage", package: "BibTeX-LanguageKit"),
         .product(name: "LanguageTooling", package: "Language-Tooling"),
         .product(name: "Parser", package: "Parser"),
         .product(name: "Grammar", package: "Grammar"),
