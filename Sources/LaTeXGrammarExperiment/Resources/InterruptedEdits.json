@@ -1,0 +1,240 @@
+[
+  {
+    "id": "nested-group",
+    "samples": [
+      {
+        "text": "\\textbf{a {b} c}\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": []
+      },
+      {
+        "text": "\\textbf{a {b} c\nTAIL",
+        "shouldAccept": false,
+        "expectedInsertions": [
+          "}"
+        ]
+      },
+      {
+        "text": "\\textbf{a {b} c}\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": []
+      }
+    ]
+  },
+  {
+    "id": "fraction",
+    "samples": [
+      {
+        "text": "\\frac{a}{b}\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": []
+      },
+      {
+        "text": "\\frac{a}{b\nTAIL",
+        "shouldAccept": false,
+        "expectedInsertions": [
+          "}"
+        ]
+      },
+      {
+        "text": "\\frac{a}{b}\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": []
+      }
+    ]
+  },
+  {
+    "id": "inline-dollar",
+    "samples": [
+      {
+        "text": "Intro $a+b$\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": []
+      },
+      {
+        "text": "Intro $a+b\nTAIL",
+        "shouldAccept": false,
+        "expectedInsertions": [
+          "$"
+        ]
+      },
+      {
+        "text": "Intro $a+b$\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": []
+      }
+    ]
+  },
+  {
+    "id": "inline-parenthesis",
+    "samples": [
+      {
+        "text": "\\(x+1\\)\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": []
+      },
+      {
+        "text": "\\(x+1\nTAIL",
+        "shouldAccept": false,
+        "expectedInsertions": [
+          "\\)"
+        ]
+      },
+      {
+        "text": "\\(x+1\\)\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": []
+      }
+    ]
+  },
+  {
+    "id": "display-dollar",
+    "samples": [
+      {
+        "text": "$$x\n+y$$\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": []
+      },
+      {
+        "text": "$$x\n+y\nTAIL",
+        "shouldAccept": false,
+        "expectedInsertions": [
+          "$$"
+        ]
+      },
+      {
+        "text": "$$x\n+y$$\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": []
+      }
+    ]
+  },
+  {
+    "id": "environment",
+    "samples": [
+      {
+        "text": "\\begin{align}\nx\n\\end{align}\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": []
+      },
+      {
+        "text": "\\begin{align}\nx\nTAIL",
+        "shouldAccept": false,
+        "expectedInsertions": [
+          "\\end{align}"
+        ]
+      },
+      {
+        "text": "\\begin{align}\nx\n\\end{align}\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": []
+      }
+    ]
+  },
+  {
+    "id": "environment-name",
+    "samples": [
+      {
+        "text": "\\begin{align}x\\end{align}\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": []
+      },
+      {
+        "text": "\\begin{align}x\\end{other}\nTAIL",
+        "shouldAccept": false,
+        "expectedInsertions": []
+      },
+      {
+        "text": "\\begin{align}x\\end{align}\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": []
+      }
+    ]
+  },
+  {
+    "id": "environment-typing",
+    "samples": [
+      {
+        "text": "\\begin{align}x\\end{align}\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": []
+      },
+      {
+        "text": "\\begin{align}x\\end{align\nTAIL",
+        "shouldAccept": false,
+        "expectedInsertions": [
+          "}"
+        ]
+      },
+      {
+        "text": "\\begin{align}x\\end{align}\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": []
+      }
+    ]
+  },
+  {
+    "id": "unexpected-close",
+    "samples": [
+      {
+        "text": "Text\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": []
+      },
+      {
+        "text": "Text }\nTAIL",
+        "shouldAccept": false,
+        "expectedInsertions": []
+      },
+      {
+        "text": "Text\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": []
+      }
+    ]
+  },
+  {
+    "id": "comment-and-escape",
+    "samples": [
+      {
+        "text": "Text \\{literal\\} % { ignored\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": []
+      },
+      {
+        "text": "Text {literal % { ignored\nTAIL",
+        "shouldAccept": false,
+        "expectedInsertions": [
+          "}"
+        ]
+      },
+      {
+        "text": "Text \\{literal\\} % { ignored\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": []
+      }
+    ]
+  },
+  {
+    "id": "unicode-crlf",
+    "samples": [
+      {
+        "text": "😀 \\emph{café}\r\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": []
+      },
+      {
+        "text": "😀 \\emph{café\r\nTAIL",
+        "shouldAccept": false,
+        "expectedInsertions": [
+          "}"
+        ]
+      },
+      {
+        "text": "😀 \\emph{café}\r\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": []
+      }
+    ]
+  }
+]

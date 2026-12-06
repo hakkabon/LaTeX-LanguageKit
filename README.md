@@ -32,3 +32,21 @@ Paths are relative to the containing file and default to the `.tex` extension.
 It diagnoses missing includes, include cycles, duplicate labels and unresolved
 or ambiguous references. Comments and verbatim examples do not add bindings.
 The project is limited to 100 distinct files and 8 MiB of decoded source.
+
+
+## LL grammar recovery experiment
+
+Run the optional experiment from this checkout:
+
+```sh
+swift test -c release
+swift run -c release latex-grammar-experiment /tmp/latex-grammar-trial
+```
+
+It compiles a compact LaTeX grammar through Grammar and LL-Parsing, compares
+recovery with the reference parser from 0.2.0 at `ead59d6`, and exports a
+validated `LanguageExperimentBundle` plus quality observations. The LL
+dependency belongs to the experiment executable.
+
+See [the experiment report](Experiments/LaTeXCore/README.md) for the corpus,
+measurements and adoption findings.

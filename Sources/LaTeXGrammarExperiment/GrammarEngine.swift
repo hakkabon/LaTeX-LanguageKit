@@ -1,0 +1,94 @@
+import Foundation
+import Grammar
+import Lexer
+import LL_Parsing
+import Parser
+
+/// The candidate uses the ecosystem grammar reader and lexer. Only the
+/// category-to-Terminal adapter belongs to the experiment.
+struct GrammarEngine {
+    let grammarText: String
+    let parser: LLParser
+    var tokenizer: RestartAndConvergeTokenizer<GrammarDrivenLexer>
+
+    init() throws {
+        let url = Bundle.module.url(forResource: "LaTeXCore", withExtension: "grammar")!
+        grammarText = try String(contentsOf: url, encoding: .utf8)
+        let reader = GrammarParser(grammar: grammarText, reportsDiagnostics: false)
+        let syntax = reader.parse()
+        guard reader.diagnostics.isEmpty else {
+            throw ExperimentError.invalidGrammar(reader.diagnostics.map(\.description).joined(separator: "\n"))
+        }
+        let lowered = StandardNotation().rewriteToStandardNotation(syntax: syntax)
+        let grammar = Grammar(productions: lowered.0, start: NonTerminal(name: lowered.start),
+                              lexicalTokens: lowered.lexical)
+        parser = LLParser(grammar: grammar)
+        let scanner = try GrammarDrivenLexer(specification: reader.lexicalSpecification, restartPolicy: .lineStart)
+        tokenizer = RestartAndConvergeTokenizer(scanner: scanner)
+    }
+
+    mutating func parse(_ source: String, revision: UInt64, edit: IncrementalLexerEdit?) -> Output {
+        let lexed = tokenizer.tokenize(revision: revision, text: source, edit: edit)
+        let result = parser.parseWithRecovery(stream: Stream(source: source, tokens: lexed.output.tokens))
+        return Output(source: source, tokens: lexed.output.tokens, result: result,
+                      lexicalDiagnostics: lexed.output.diagnostics, metrics: lexed.metrics)
+    }
+
+    struct Output {
+        let source: String
+        let tokens: [GrammarLexicalToken]
+        let result: LLParseResult
+        let lexicalDiagnostics: [GrammarLexicalDiagnostic]
+        let metrics: RestartAndConvergeMetrics
+
+        /// Iterate explicitly because the right-recursive items production
+        /// makes deep trees in the scaled cases.
+        private var treeFacts: (signature: [String], retainsTail: Bool) {
+            guard let tree = result.tree else { return (["no-tree"], false) }
+            var pending = [tree]
+            var parts: [String] = []
+            var retainsTail = false
+            while let item = pending.popLast() {
+                switch item {
+                case .leaf(let range):
+                    parts.append("leaf:\(NSRange(range, in: source))")
+                    if source[range].contains("TAIL") { retainsTail = true }
+                case .node(let name, let children):
+                    parts.append("node:\(name.name):\(children.count)")
+                    pending.append(contentsOf: children.reversed())
+                case .empty:
+                    parts.append("empty")
+                }
+            }
+            return (parts, retainsTail)
+        }
+
+        var retainsFollowingParagraph: Bool { treeFacts.retainsTail }
+
+        var signature: [String] {
+            tokens.map { "\($0.kind)|\($0.lexeme)|\($0.range)" }
+                + lexicalDiagnostics.map { "\($0.message)|\($0.range)" }
+                + result.diagnostics.map { "\($0.reason)|\($0.tokenIndex ?? -1)|\($0.expected)" }
+                + result.recoveryEdits.map(\.description)
+                + [result.status.rawValue] + treeFacts.signature
+        }
+    }
+}
+
+private struct Stream: TokenStream {
+    let source: String
+    let tokens: [GrammarLexicalToken]
+    var count: Int { tokens.count }
+
+    func terminal(at position: Int) -> (terminal: Terminal, range: Range<String.Index>) {
+        let token = tokens[position]
+        let lower = String.Index(utf16Offset: token.range.lowerBound, in: source)
+        let upper = String.Index(utf16Offset: token.range.upperBound, in: source)
+        return (token.isEndOfInput ? .meta(.eof) : Terminal(string: token.kind), lower..<upper)
+    }
+}
+
+enum ExperimentError: Error {
+    case invalidGrammar(String)
+    case inequivalent(String)
+}

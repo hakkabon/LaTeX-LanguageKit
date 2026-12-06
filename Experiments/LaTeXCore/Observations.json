@@ -1,0 +1,1623 @@
+[
+  {
+    "cost" : 0,
+    "engine" : "ll",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 1069690,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "nested-group",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 0
+  },
+  {
+    "cost" : 0,
+    "engine" : "reference",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 106550,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "nested-group",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 0
+  },
+  {
+    "cost" : 1,
+    "engine" : "ll",
+    "expectedInsertions" : [
+      "}"
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+      "}"
+    ],
+    "medianNanoseconds" : 1075176,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : false,
+    "scenario" : "nested-group",
+    "shouldAccept" : false,
+    "status" : "recovered",
+    "step" : 1
+  },
+  {
+    "cost" : 1,
+    "engine" : "reference",
+    "expectedInsertions" : [
+      "}"
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+      "}"
+    ],
+    "medianNanoseconds" : 107121,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "nested-group",
+    "shouldAccept" : false,
+    "status" : "recovered",
+    "step" : 1
+  },
+  {
+    "cost" : 0,
+    "engine" : "ll",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 1079299,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "nested-group",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 2
+  },
+  {
+    "cost" : 0,
+    "engine" : "reference",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 115655,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "nested-group",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 2
+  },
+  {
+    "cost" : 0,
+    "engine" : "ll",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 827537,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "fraction",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 0
+  },
+  {
+    "cost" : 0,
+    "engine" : "reference",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 93186,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "fraction",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 0
+  },
+  {
+    "cost" : 1,
+    "engine" : "ll",
+    "expectedInsertions" : [
+      "}"
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+      "}"
+    ],
+    "medianNanoseconds" : 815341,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : false,
+    "scenario" : "fraction",
+    "shouldAccept" : false,
+    "status" : "recovered",
+    "step" : 1
+  },
+  {
+    "cost" : 1,
+    "engine" : "reference",
+    "expectedInsertions" : [
+      "}"
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+      "}"
+    ],
+    "medianNanoseconds" : 93837,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "fraction",
+    "shouldAccept" : false,
+    "status" : "recovered",
+    "step" : 1
+  },
+  {
+    "cost" : 0,
+    "engine" : "ll",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 820681,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "fraction",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 2
+  },
+  {
+    "cost" : 0,
+    "engine" : "reference",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 102347,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "fraction",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 2
+  },
+  {
+    "cost" : 0,
+    "engine" : "ll",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 624102,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "inline-dollar",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 0
+  },
+  {
+    "cost" : 0,
+    "engine" : "reference",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 70678,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "inline-dollar",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 0
+  },
+  {
+    "cost" : 1,
+    "engine" : "ll",
+    "expectedInsertions" : [
+      "$"
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 863362,
+    "repairIntentMatches" : false,
+    "repairsRestoreInitialSource" : false,
+    "scenario" : "inline-dollar",
+    "shouldAccept" : false,
+    "status" : "rejected",
+    "step" : 1
+  },
+  {
+    "cost" : 1,
+    "engine" : "reference",
+    "expectedInsertions" : [
+      "$"
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+      "$"
+    ],
+    "medianNanoseconds" : 67340,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "inline-dollar",
+    "shouldAccept" : false,
+    "status" : "recovered",
+    "step" : 1
+  },
+  {
+    "cost" : 0,
+    "engine" : "ll",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 630123,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "inline-dollar",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 2
+  },
+  {
+    "cost" : 0,
+    "engine" : "reference",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 78059,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "inline-dollar",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 2
+  },
+  {
+    "cost" : 0,
+    "engine" : "ll",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 539904,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "inline-parenthesis",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 0
+  },
+  {
+    "cost" : 0,
+    "engine" : "reference",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 63261,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "inline-parenthesis",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 0
+  },
+  {
+    "cost" : 1,
+    "engine" : "ll",
+    "expectedInsertions" : [
+      "\\)"
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 767089,
+    "repairIntentMatches" : false,
+    "repairsRestoreInitialSource" : false,
+    "scenario" : "inline-parenthesis",
+    "shouldAccept" : false,
+    "status" : "rejected",
+    "step" : 1
+  },
+  {
+    "cost" : 1,
+    "engine" : "reference",
+    "expectedInsertions" : [
+      "\\)"
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+      "\\)"
+    ],
+    "medianNanoseconds" : 59498,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "inline-parenthesis",
+    "shouldAccept" : false,
+    "status" : "recovered",
+    "step" : 1
+  },
+  {
+    "cost" : 0,
+    "engine" : "ll",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 548019,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "inline-parenthesis",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 2
+  },
+  {
+    "cost" : 0,
+    "engine" : "reference",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 70440,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "inline-parenthesis",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 2
+  },
+  {
+    "cost" : 0,
+    "engine" : "ll",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 642830,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "display-dollar",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 0
+  },
+  {
+    "cost" : 0,
+    "engine" : "reference",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 80367,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "display-dollar",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 0
+  },
+  {
+    "cost" : 0,
+    "engine" : "ll",
+    "expectedInsertions" : [
+      "$$"
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 754074,
+    "repairIntentMatches" : false,
+    "repairsRestoreInitialSource" : false,
+    "scenario" : "display-dollar",
+    "shouldAccept" : false,
+    "status" : "rejected",
+    "step" : 1
+  },
+  {
+    "cost" : 1,
+    "engine" : "reference",
+    "expectedInsertions" : [
+      "$$"
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+      "$$"
+    ],
+    "medianNanoseconds" : 50275,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : false,
+    "scenario" : "display-dollar",
+    "shouldAccept" : false,
+    "status" : "recovered",
+    "step" : 1
+  },
+  {
+    "cost" : 0,
+    "engine" : "ll",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 622868,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "display-dollar",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 2
+  },
+  {
+    "cost" : 0,
+    "engine" : "reference",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 61205,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "display-dollar",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 2
+  },
+  {
+    "cost" : 0,
+    "engine" : "ll",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 871634,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "environment",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 0
+  },
+  {
+    "cost" : 0,
+    "engine" : "reference",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 92872,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "environment",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 0
+  },
+  {
+    "cost" : 1,
+    "engine" : "ll",
+    "expectedInsertions" : [
+      "\\end{align}"
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+      "\\end"
+    ],
+    "medianNanoseconds" : 709825,
+    "repairIntentMatches" : false,
+    "repairsRestoreInitialSource" : false,
+    "scenario" : "environment",
+    "shouldAccept" : false,
+    "status" : "recovered",
+    "step" : 1
+  },
+  {
+    "cost" : 1,
+    "engine" : "reference",
+    "expectedInsertions" : [
+      "\\end{align}"
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+      "\\end{align}"
+    ],
+    "medianNanoseconds" : 65188,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : false,
+    "scenario" : "environment",
+    "shouldAccept" : false,
+    "status" : "recovered",
+    "step" : 1
+  },
+  {
+    "cost" : 0,
+    "engine" : "ll",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 850684,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "environment",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 2
+  },
+  {
+    "cost" : 0,
+    "engine" : "reference",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 92496,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "environment",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 2
+  },
+  {
+    "cost" : 0,
+    "engine" : "ll",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 686720,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "environment-name",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 0
+  },
+  {
+    "cost" : 0,
+    "engine" : "reference",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 75208,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "environment-name",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 0
+  },
+  {
+    "cost" : 0,
+    "engine" : "ll",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 698999,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : false,
+    "scenario" : "environment-name",
+    "shouldAccept" : false,
+    "status" : "accepted",
+    "step" : 1
+  },
+  {
+    "cost" : 1,
+    "engine" : "reference",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+      "\\end{align}"
+    ],
+    "medianNanoseconds" : 84668,
+    "repairIntentMatches" : false,
+    "repairsRestoreInitialSource" : false,
+    "scenario" : "environment-name",
+    "shouldAccept" : false,
+    "status" : "recovered",
+    "step" : 1
+  },
+  {
+    "cost" : 0,
+    "engine" : "ll",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 683809,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "environment-name",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 2
+  },
+  {
+    "cost" : 0,
+    "engine" : "reference",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 83866,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "environment-name",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 2
+  },
+  {
+    "cost" : 0,
+    "engine" : "ll",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 684452,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "environment-typing",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 0
+  },
+  {
+    "cost" : 0,
+    "engine" : "reference",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 75373,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "environment-typing",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 0
+  },
+  {
+    "cost" : 1,
+    "engine" : "ll",
+    "expectedInsertions" : [
+      "}"
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+      "}"
+    ],
+    "medianNanoseconds" : 706636,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "environment-typing",
+    "shouldAccept" : false,
+    "status" : "recovered",
+    "step" : 1
+  },
+  {
+    "cost" : 2,
+    "engine" : "reference",
+    "expectedInsertions" : [
+      "}"
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+      "}",
+      "\\end{align}"
+    ],
+    "medianNanoseconds" : 101976,
+    "repairIntentMatches" : false,
+    "repairsRestoreInitialSource" : false,
+    "scenario" : "environment-typing",
+    "shouldAccept" : false,
+    "status" : "recovered",
+    "step" : 1
+  },
+  {
+    "cost" : 0,
+    "engine" : "ll",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 690874,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "environment-typing",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 2
+  },
+  {
+    "cost" : 0,
+    "engine" : "reference",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 83906,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "environment-typing",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 2
+  },
+  {
+    "cost" : 0,
+    "engine" : "ll",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 417940,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "unexpected-close",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 0
+  },
+  {
+    "cost" : 0,
+    "engine" : "reference",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 39352,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "unexpected-close",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 0
+  },
+  {
+    "cost" : 3,
+    "engine" : "ll",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : false,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 262723,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : false,
+    "scenario" : "unexpected-close",
+    "shouldAccept" : false,
+    "status" : "recovered",
+    "step" : 1
+  },
+  {
+    "cost" : 0,
+    "engine" : "reference",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 54813,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : false,
+    "scenario" : "unexpected-close",
+    "shouldAccept" : false,
+    "status" : "accepted",
+    "step" : 1
+  },
+  {
+    "cost" : 0,
+    "engine" : "ll",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 421334,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "unexpected-close",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 2
+  },
+  {
+    "cost" : 0,
+    "engine" : "reference",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 44570,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "unexpected-close",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 2
+  },
+  {
+    "cost" : 0,
+    "engine" : "ll",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 979544,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "comment-and-escape",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 0
+  },
+  {
+    "cost" : 0,
+    "engine" : "reference",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 94493,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "comment-and-escape",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 0
+  },
+  {
+    "cost" : 1,
+    "engine" : "ll",
+    "expectedInsertions" : [
+      "}"
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+      "}"
+    ],
+    "medianNanoseconds" : 761073,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : false,
+    "scenario" : "comment-and-escape",
+    "shouldAccept" : false,
+    "status" : "recovered",
+    "step" : 1
+  },
+  {
+    "cost" : 1,
+    "engine" : "reference",
+    "expectedInsertions" : [
+      "}"
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+      "}"
+    ],
+    "medianNanoseconds" : 74053,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : false,
+    "scenario" : "comment-and-escape",
+    "shouldAccept" : false,
+    "status" : "recovered",
+    "step" : 1
+  },
+  {
+    "cost" : 0,
+    "engine" : "ll",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 988580,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "comment-and-escape",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 2
+  },
+  {
+    "cost" : 0,
+    "engine" : "reference",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 96941,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "comment-and-escape",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 2
+  },
+  {
+    "cost" : 0,
+    "engine" : "ll",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 819667,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "unicode-crlf",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 0
+  },
+  {
+    "cost" : 0,
+    "engine" : "reference",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 112207,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "unicode-crlf",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 0
+  },
+  {
+    "cost" : 1,
+    "engine" : "ll",
+    "expectedInsertions" : [
+      "}"
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+      "}"
+    ],
+    "medianNanoseconds" : 810375,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : false,
+    "scenario" : "unicode-crlf",
+    "shouldAccept" : false,
+    "status" : "recovered",
+    "step" : 1
+  },
+  {
+    "cost" : 1,
+    "engine" : "reference",
+    "expectedInsertions" : [
+      "}"
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+      "}"
+    ],
+    "medianNanoseconds" : 103256,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "unicode-crlf",
+    "shouldAccept" : false,
+    "status" : "recovered",
+    "step" : 1
+  },
+  {
+    "cost" : 0,
+    "engine" : "ll",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 839230,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "unicode-crlf",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 2
+  },
+  {
+    "cost" : 0,
+    "engine" : "reference",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 119882,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "unicode-crlf",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 2
+  },
+  {
+    "cost" : 0,
+    "engine" : "ll",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 36744762,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "scale-64KiB-10percent",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 0
+  },
+  {
+    "cost" : 0,
+    "engine" : "reference",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 5128067,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "scale-64KiB-10percent",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 0
+  },
+  {
+    "cost" : 1,
+    "engine" : "ll",
+    "expectedInsertions" : [
+      "}"
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+      "}"
+    ],
+    "medianNanoseconds" : 34233706,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : false,
+    "scenario" : "scale-64KiB-10percent",
+    "shouldAccept" : false,
+    "status" : "recovered",
+    "step" : 1
+  },
+  {
+    "cost" : 1,
+    "engine" : "reference",
+    "expectedInsertions" : [
+      "}"
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+      "}"
+    ],
+    "medianNanoseconds" : 227926,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "scale-64KiB-10percent",
+    "shouldAccept" : false,
+    "status" : "recovered",
+    "step" : 1
+  },
+  {
+    "cost" : 0,
+    "engine" : "ll",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 32981622,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "scale-64KiB-10percent",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 2
+  },
+  {
+    "cost" : 0,
+    "engine" : "reference",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 259889,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "scale-64KiB-10percent",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 2
+  },
+  {
+    "cost" : 0,
+    "engine" : "ll",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 36227772,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "scale-64KiB-90percent",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 0
+  },
+  {
+    "cost" : 0,
+    "engine" : "reference",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 5189055,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "scale-64KiB-90percent",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 0
+  },
+  {
+    "cost" : 1,
+    "engine" : "ll",
+    "expectedInsertions" : [
+      "}"
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+      "}"
+    ],
+    "medianNanoseconds" : 32814008,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : false,
+    "scenario" : "scale-64KiB-90percent",
+    "shouldAccept" : false,
+    "status" : "recovered",
+    "step" : 1
+  },
+  {
+    "cost" : 1,
+    "engine" : "reference",
+    "expectedInsertions" : [
+      "}"
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+      "}"
+    ],
+    "medianNanoseconds" : 160429,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "scale-64KiB-90percent",
+    "shouldAccept" : false,
+    "status" : "recovered",
+    "step" : 1
+  },
+  {
+    "cost" : 0,
+    "engine" : "ll",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 30559816,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "scale-64KiB-90percent",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 2
+  },
+  {
+    "cost" : 0,
+    "engine" : "reference",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 170655,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "scale-64KiB-90percent",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 2
+  },
+  {
+    "cost" : 0,
+    "engine" : "ll",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 139062347,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "scale-256KiB-10percent",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 0
+  },
+  {
+    "cost" : 0,
+    "engine" : "reference",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 21199808,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "scale-256KiB-10percent",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 0
+  },
+  {
+    "cost" : 1,
+    "engine" : "ll",
+    "expectedInsertions" : [
+      "}"
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+      "}"
+    ],
+    "medianNanoseconds" : 127568272,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : false,
+    "scenario" : "scale-256KiB-10percent",
+    "shouldAccept" : false,
+    "status" : "recovered",
+    "step" : 1
+  },
+  {
+    "cost" : 1,
+    "engine" : "reference",
+    "expectedInsertions" : [
+      "}"
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+      "}"
+    ],
+    "medianNanoseconds" : 562193,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "scale-256KiB-10percent",
+    "shouldAccept" : false,
+    "status" : "recovered",
+    "step" : 1
+  },
+  {
+    "cost" : 0,
+    "engine" : "ll",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 120936643,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "scale-256KiB-10percent",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 2
+  },
+  {
+    "cost" : 0,
+    "engine" : "reference",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 549132,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "scale-256KiB-10percent",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 2
+  },
+  {
+    "cost" : 0,
+    "engine" : "ll",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 143980077,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "scale-256KiB-90percent",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 0
+  },
+  {
+    "cost" : 0,
+    "engine" : "reference",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 21509847,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "scale-256KiB-90percent",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 0
+  },
+  {
+    "cost" : 1,
+    "engine" : "ll",
+    "expectedInsertions" : [
+      "}"
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+      "}"
+    ],
+    "medianNanoseconds" : 136997851,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : false,
+    "scenario" : "scale-256KiB-90percent",
+    "shouldAccept" : false,
+    "status" : "recovered",
+    "step" : 1
+  },
+  {
+    "cost" : 1,
+    "engine" : "reference",
+    "expectedInsertions" : [
+      "}"
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+      "}"
+    ],
+    "medianNanoseconds" : 309415,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "scale-256KiB-90percent",
+    "shouldAccept" : false,
+    "status" : "recovered",
+    "step" : 1
+  },
+  {
+    "cost" : 0,
+    "engine" : "ll",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 127728885,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "scale-256KiB-90percent",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 2
+  },
+  {
+    "cost" : 0,
+    "engine" : "reference",
+    "expectedInsertions" : [
+
+    ],
+    "followingParagraphRetained" : true,
+    "insertions" : [
+
+    ],
+    "medianNanoseconds" : 309889,
+    "repairIntentMatches" : true,
+    "repairsRestoreInitialSource" : true,
+    "scenario" : "scale-256KiB-90percent",
+    "shouldAccept" : true,
+    "status" : "accepted",
+    "step" : 2
+  }
+]
