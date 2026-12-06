@@ -3,7 +3,9 @@ import PackageDescription
 
 let package = Package(name: "LaTeX-LanguageKit", platforms: [.macOS(.v13), .iOS(.v16)],
     products: [.library(name: "LaTeXLanguage", targets: ["LaTeXLanguage"]),
-        .executable(name: "latex-grammar-experiment", targets: ["LaTeXGrammarExperiment"])],
+        .executable(name: "latex-grammar-experiment", targets: ["LaTeXGrammarExperiment"]),
+        .library(name: "LaTeXLanguageServer", targets: ["LaTeXLanguageServer"]),
+        .executable(name: "latex-language-server", targets: ["LaTeXLanguageServerCLI"])],
     dependencies: [
         .package(url: "https://github.com/hakkabon/BibTeX-LanguageKit.git", .upToNextMinor(from: "0.1.0")),
         .package(url: "https://github.com/hakkabon/LL-Parsing.git", .upToNextMinor(from: "0.5.2")),
@@ -20,6 +22,14 @@ let package = Package(name: "LaTeX-LanguageKit", platforms: [.macOS(.v13), .iOS(
         .product(name: "Lexer", package: "Lexer"),
         .product(name: "IncrementalParsing", package: "Incremental-Parsing"),
     ]),
+    .target(name: "LaTeXLanguageServer", dependencies: [
+        "LaTeXLanguage",
+        .product(name: "BibTeXLanguage", package: "BibTeX-LanguageKit"),
+        .product(name: "LanguageTooling", package: "Language-Tooling"),
+        .product(name: "IncrementalParsing", package: "Incremental-Parsing"),
+    ]),
+    .executableTarget(name: "LaTeXLanguageServerCLI", dependencies: ["LaTeXLanguageServer"]),
+    .testTarget(name: "LaTeXLanguageServerTests", dependencies: ["LaTeXLanguageServer"]),
     .executableTarget(name: "LaTeXGrammarExperiment", dependencies: [
         "LaTeXLanguage",
         .product(name: "Grammar", package: "Grammar"),

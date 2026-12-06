@@ -1,0 +1,128 @@
+# LaTeX project language server
+
+`latex-language-server` is an optional command-line product of this package.
+It serves one proven workflow over LSP: edit LaTeX/BibTeX, see recovery and binding
+diagnostics, and navigate includes, labels, references and citations across files.
+It does not depend on ModEdit or require a separate parser implementation.
+
+## Build and exercise
+
+From the LaTeX-LanguageKit checkout, with Swift 6.1 on macOS:
+
+```sh
+swift build --product latex-language-server
+swift test
+python3 Scripts/lsp-smoke.py .build/debug/latex-language-server
+```
+
+Configure an LSP client to launch the **absolute path** of
+`.build/debug/latex-language-server` with argument `--stdio`. The executable's
+normal stdout is exclusively Content-Length-framed JSON-RPC; startup errors go
+to stderr. `--help` prints command-line usage instead of starting a session.
+For a deployment build, use `swift build -c release --product latex-language-server`.
+
+The Python smoke client keeps stdin open while waiting for responses, fragments
+initialization bytes, uses non-ASCII JSON, edits source with UTF-16 ranges, fixes
+an unclosed group, follows a citation into an unsaved bibliography, closes that
+buffer to restore disk bindings, clears diagnostics and shuts down. It also
+checks malformed framing and exit without shutdown. No third-party client is
+needed for this reproducible transport test.
+
+## Project root and open buffers
+
+For a book or multi-file document, initialize with:
+
+```json
+{"initializationOptions":{"rootDocument":"file:///absolute/path/to/main.tex"}}
+```
+
+This is an explicit entry document, not a workspace directory. It can remain
+closed in the editor. Its include/bibliography closure supplies the context
+for opened chapters and bibliography buffers. The `rootUri` / `workspaceFolders`
+values do not identify which TeX file is the entry document, so the server does
+not guess by recursively searching the workspace or executing TeX commands.
+
+Without an explicit root, open TeX documents are candidate roots. A containing
+root takes precedence over an opened chapter; otherwise the largest containing
+closure wins, with a deterministic path tie-break. For overlapping books, use
+one server per book and supply `rootDocument` to remove that ambiguity.
+
+Open text always overrides disk text, including `.bib` buffers. Closing a buffer
+restores its disk version when it remains part of the project. Diagnostics for
+files leaving the active closure are cleared. Client URI spellings are retained
+even when canonical paths differ (for example `/tmp` versus `/private/tmp`).
+LaTeXProjectSession owns all include, label and citation policies and its existing
+100-file / 8-MiB source limits. The server does not duplicate those bindings.
+
+Changes, open/close, save, definition requests and client-supplied
+`workspace/didChangeWatchedFiles` notifications refresh the project. The server
+currently does not install file-system watchers or dynamically register client
+watchers. A definition request always sees current disk sources. The first
+version intentionally avoids a background workspace index.
+
+## Neovim example
+
+Using Neovim's built-in LSP client, add a project-specific configuration like:
+
+```lua
+local project = "/absolute/path/to/book"
+local server = "/absolute/path/to/LaTeX-LanguageKit/.build/debug/latex-language-server"
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "tex", "plaintex", "bib" },
+  callback = function()
+    vim.lsp.start({
+      name = "latex-project-trial",
+      cmd = { server, "--stdio" },
+      root_dir = project,
+      init_options = { rootDocument = vim.uri_from_fname(project .. "/main.tex") },
+    })
+  end,
+})
+```
+
+Use this configuration for the selected book, not globally for unrelated TeX
+projects. All of its buffers must attach to the same client for unsaved overlays
+to be shared. `vim.lsp.buf.definition()` navigates the key under the caret;
+Neovim displays pushed diagnostics through its normal diagnostic UI. This example
+uses the documented [vim.lsp.start](https://neovim.io/doc/user/lsp/#vim.lsp.start())
+interface; it has not been manually exercised in an interactive Neovim session.
+A VS Code client can launch the same executable via a language-client extension;
+no VS Code extension is bundled here.
+
+## Supported protocol surface
+
+The server implements the corresponding subset of
+[LSP 3.17](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/):
+
+- `initialize`, `initialized`, `shutdown`, `exit`.
+- Open/close synchronization, incremental `didChange` (also accepting full-text
+  replacement), and save notifications.
+- `textDocument/publishDiagnostics`, with versions for open documents.
+- `textDocument/definition` for include/resource paths, labels and citation keys.
+- `workspace/didChangeWatchedFiles` as a client-triggered refresh.
+
+Positions use UTF-16; content lengths count UTF-8 bytes. Ranged changes are
+applied in order to the preceding change's result, then committed atomically.
+Versions must increase. Invalid ranges, negative positions, boolean versions,
+and surrogate-splitting edits are rejected without changing the buffer. Invalid
+notifications produce a log message rather than an illegal JSON-RPC response;
+a client can resynchronize using a newer full-text change. Unknown requests get
+method-not-found responses. Malformed JSON gets a parse-error response; malformed
+framing closes the transport because its next boundary cannot be trusted.
+Bodies are limited to 8 MiB and headers to 8 KiB.
+
+The driver processes messages serially, so diagnostics cannot overtake a later
+edit. Cancellation notifications are accepted but do not interrupt an analysis.
+The library's `process` entry point also expects a serial caller, one per client.
+LaTeX syntax parsing retains safe checkpoints across edits and unchanged project
+facts are reused. Forming the current text/difference and publishing diagnostics
+still visits source data; this is not a rope or a claim of sublinear end-to-end
+scheduling. Changed BibTeX files use the kit's existing full parse.
+
+Completion, hover, semantic tokens, formatting, rename, code actions, pull
+diagnostics, transports other than stdio and workspace-wide discovery are not
+advertised. Recovery repairs appear as diagnostics; the server does not yet
+expose ModEdit's quick-fix UI through `textDocument/codeAction`. Expand the wire
+surface only after proving the next workflow. The framing/dispatch target is
+separate from language analysis so a second proven language can justify moving
+shared transport code into Language-Tooling later.

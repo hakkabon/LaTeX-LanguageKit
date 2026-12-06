@@ -1,6 +1,15 @@
 {
-  "originHash": "914277c5c6434aa533e2f0cb2b377172687c394afab28215d44b0ec48d014101",
+  "originHash": "f75d433c59dbc185e0f80ca69865941e24ea121baa1bc19015390695aa8a776d",
   "pins": [
+    {
+      "identity": "bibtex-languagekit",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/hakkabon/BibTeX-LanguageKit.git",
+      "state": {
+        "revision": "8c73048bd6d2427d438e97770cda65c7f230af00",
+        "version": "0.1.0"
+      }
+    },
     {
       "identity": "grammar",
       "kind": "remoteSourceControl",

@@ -72,3 +72,11 @@ receive a full grammar/lexical pass. Macro expansion, bibliography style
 processing, remote resources and dynamic file names are deliberately outside
 this literal source workflow. A host should retain the root project context
 when asking about documents included by another root.
+
+## Language server
+
+Build the optional `latex-language-server` executable to use the shared LaTeX
+project workflow from an LSP client. It supports UTF-16 document synchronization,
+recovery/binding diagnostics and cross-file definition navigation for includes,
+labels and citations. The library product remains independent of the server.
+See [setup, capabilities, root selection and the stdio smoke test](Docs/LanguageServer.md).
