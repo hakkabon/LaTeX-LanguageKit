@@ -112,3 +112,9 @@ highlighting and preview rendering have their own ModEdit benchmark.
 
 The partial-environment and unexpected-closer cases also identify concrete
 reference-parser improvements.
+
+## Repeated public-release comparison
+
+The [step-5 repeat campaign](RepeatedComparison.md) reruns the same corpus three
+times against public LL-Parsing 0.5.4, checking each quality observation and
+parser-work counter against the saved native-reuse baseline.
