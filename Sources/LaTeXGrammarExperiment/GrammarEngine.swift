@@ -32,9 +32,12 @@ struct GrammarEngine {
         .init(scope: .init(name: "displayBracket"), opening: .string(string: "BRACKET_OPEN"), closing: .string(string: "BRACKET_CLOSE"),
               synchronization: [.meta(.eof)], discardUnmatchedClosing: true),
     ]
+    private var parserSession = LLParseSession()
+    private let reusesParserState: Bool
     var tokenizer: RestartAndConvergeTokenizer<GrammarDrivenLexer>
 
-    init() throws {
+    init(reusesParserState: Bool = true) throws {
+        self.reusesParserState = reusesParserState
         let url = Bundle.module.url(forResource: "LaTeXCore", withExtension: "grammar")!
         grammarText = try String(contentsOf: url, encoding: .utf8)
         let reader = GrammarParser(grammar: grammarText, reportsDiagnostics: false)
@@ -54,7 +57,10 @@ struct GrammarEngine {
 
     mutating func parse(_ source: String, revision: UInt64, edit: IncrementalLexerEdit?) -> Output {
         let lexed = tokenizer.tokenize(revision: revision, text: source, edit: edit)
-        let syntax = parser.parseWithRecovery(stream: Stream(source: source, tokens: lexed.output.tokens), boundaries: recoveryBoundaries)
+        let stream = Stream(source: source, tokens: lexed.output.tokens)
+        let syntax = reusesParserState
+            ? parserSession.parse(parser: parser, stream: stream, boundaries: recoveryBoundaries)
+            : parser.parseWithRecovery(stream: stream, boundaries: recoveryBoundaries)
         let names = LaTeXEnvironmentValidator().validate(syntax.tree, source: source)
         let diagnostics = names.map { mismatch in
             let lower = String.Index(utf16Offset: mismatch.closingNameRange.location, in: source)
@@ -68,7 +74,8 @@ struct GrammarEngine {
         let result = LLParseResult(status: syntax.status == .accepted && !names.isEmpty ? .recovered : syntax.status,
             tree: syntax.tree, diagnostics: syntax.diagnostics + diagnostics, recoveryEdits: syntax.recoveryEdits)
         return Output(source: source, tokens: lexed.output.tokens, result: result, environmentMismatches: names,
-                      lexicalDiagnostics: lexed.output.diagnostics, metrics: lexed.metrics)
+                      lexicalDiagnostics: lexed.output.diagnostics, metrics: lexed.metrics,
+                      parserMetrics: reusesParserState ? parserSession.metrics : .init())
     }
 
     struct Output {
@@ -80,6 +87,7 @@ struct GrammarEngine {
         let environmentMismatches: [LaTeXEnvironmentNameMismatch]
         let lexicalDiagnostics: [GrammarLexicalDiagnostic]
         let metrics: RestartAndConvergeMetrics
+        let parserMetrics: LLParserReuseMetrics
 
         /// Iterate explicitly because the right-recursive items production
         /// makes deep trees in the scaled cases.
@@ -108,7 +116,7 @@ struct GrammarEngine {
         var signature: [String] {
             var parts = tokens.map { "\($0.kind)|\($0.lexeme)|\($0.range)" }
             parts += lexicalDiagnostics.map { "\($0.message)|\($0.range)" }
-            parts += result.diagnostics.map { "\($0.reason)|\($0.tokenIndex ?? -1)|\($0.expected)" }
+            parts += result.diagnostics.map { "\($0.reason)|\($0.tokenIndex ?? -1)|\($0.expected)|\($0.message)|\($0.range.map { NSRange($0, in: source).description } ?? "nil")" }
             parts += result.recoveryEdits.map(\.description)
             parts += environmentMismatches.map { "environment:\($0.openingName):\($0.closingName):\($0.closingNameRange)" }
             parts.append(result.status.rawValue)

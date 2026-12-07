@@ -8,7 +8,7 @@ let package = Package(name: "LaTeX-LanguageKit", platforms: [.macOS(.v13), .iOS(
         .executable(name: "latex-language-server", targets: ["LaTeXLanguageServerCLI"])],
     dependencies: [
         .package(url: "https://github.com/hakkabon/BibTeX-LanguageKit.git", .upToNextMinor(from: "0.1.0")),
-        .package(url: "https://github.com/hakkabon/LL-Parsing.git", .upToNextMinor(from: "0.5.3")),
+        .package(url: "https://github.com/hakkabon/LL-Parsing.git", .upToNextMinor(from: "0.5.4")),
         .package(url: "https://github.com/hakkabon/Parser.git", .upToNextMinor(from: "0.12.1")),
         .package(url: "https://github.com/hakkabon/Grammar.git", .upToNextMinor(from: "0.9.1")),
         .package(url: "https://github.com/hakkabon/Lexer.git", .upToNextMinor(from: "0.12.1")),

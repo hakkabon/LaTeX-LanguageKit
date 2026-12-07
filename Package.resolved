@@ -1,5 +1,5 @@
 {
-  "originHash": "874000e0e96b2f5273a418f9c84f6be25ad70aac9852505cf2f5b7b5f3e223f2",
+  "originHash": "2621942dc133bdcea129152e0af7949e45b1256881b5c331194319ad8a11b10a",
   "pins": [
     {
       "identity": "bibtex-languagekit",
@@ -87,8 +87,8 @@
       "kind": "remoteSourceControl",
       "location": "https://github.com/hakkabon/LL-Parsing.git",
       "state": {
-        "revision": "7543e634269a2422354f94dc0272610deda04fdf",
-        "version": "0.5.3"
+        "revision": "cb877e01ab05aa94679d38b71dff90a3ccf86f19",
+        "version": "0.5.4"
       }
     },
     {

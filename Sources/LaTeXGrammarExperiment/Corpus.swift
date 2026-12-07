@@ -28,6 +28,12 @@ struct Scenario: Codable {
                         .init(text: broken, shouldAccept: false, expectedInsertions: ["}"]),
                         .init(text: valid, shouldAccept: true, expectedInsertions: []),
                     ]))
+                    let changed = prefix + "\\textbf{other}" + suffix
+                    cases.append(.init(id: "reuse-\(size)KiB-\(percent)percent", samples: [
+                        .init(text: valid, shouldAccept: true, expectedInsertions: []),
+                        .init(text: changed, shouldAccept: true, expectedInsertions: []),
+                        .init(text: valid, shouldAccept: true, expectedInsertions: []),
+                    ]))
                 }
             }
         }

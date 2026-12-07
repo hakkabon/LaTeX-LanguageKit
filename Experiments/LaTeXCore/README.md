@@ -4,8 +4,9 @@ This document preserves the original LL recovery baseline. The subsequent
 [recovery-boundary increment](RecoveryBoundaries.md) improves synchronization
 and paragraph preservation. The next [environment-name increment](EnvironmentNames.md)
 validates complete CST pairs. The [protected-text increment](ProtectedText.md)
-adds verbatim and URL lexical islands. Parser-state reuse and remaining recovery
-gaps remain adoption gates; the production delimiter parser is retained.
+adds verbatim and URL lexical islands. [Native parser-state reuse](ParserStateReuse.md)
+now skips unchanged clean rule completions. Recovery-state reuse and remaining
+coverage/latency gaps remain adoption gates; the production delimiter parser is retained.
 
 ## Base and reproduction
 

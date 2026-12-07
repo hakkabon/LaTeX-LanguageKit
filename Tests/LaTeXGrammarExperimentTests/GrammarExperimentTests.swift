@@ -21,7 +21,7 @@ struct GrammarExperimentTests {
         #expect(rows.count == bundle.runs.count)
         #expect(bundle.metadata["referenceCommit"] == "ead59d6")
         #expect(bundle.runs.filter { $0.execution.effective.id == "ll" }.allSatisfy {
-            $0.reuse.measurements.allSatisfy { $0.dimension == .tokens }
+            Set($0.reuse.measurements.map(\.dimension)) == Set([.tokens, .parserStates])
         })
     }
 }

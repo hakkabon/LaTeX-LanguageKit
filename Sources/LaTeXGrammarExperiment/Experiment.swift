@@ -36,14 +36,18 @@ struct Experiment {
                                                  replacementLength: change?.replacementLength ?? 0)
                     let referenceTime = DispatchTime.now().uptimeNanoseconds - startReference
 
-                    var freshLL = try GrammarEngine()
+                    var freshLL = try GrammarEngine(reusesParserState: false)
                     var freshReference = try LaTeXParser()
-                    guard output.signature == freshLL.parse(sample.text, revision: revision, edit: nil).signature,
+                    let freshStart = DispatchTime.now().uptimeNanoseconds
+                    let freshOutput = freshLL.parse(sample.text, revision: revision, edit: nil)
+                    let freshTime = DispatchTime.now().uptimeNanoseconds - freshStart
+                    guard output.signature == freshOutput.signature,
                           signature(syntax) == signature(freshReference.parse(sample.text)) else {
                         throw ExperimentError.inequivalent("\(scenario.id) step \(step)")
                     }
                     if iteration >= 2 {
                         times["ll.\(step)", default: []].append(llTime)
+                        times["fresh.\(step)", default: []].append(freshTime)
                         times["reference.\(step)", default: []].append(referenceTime)
                     }
                     if iteration == iterations + 1 {
@@ -82,9 +86,10 @@ struct Experiment {
 
                         runs.append(try makeRun(scenario: scenario.id, step: step, source: sample.text,
                             engine: "ll", grammar: ll.grammarText, tokens: llTokens, diagnostics: diagnostics,
-                            recovery: llRepairs, status: llStatus, incremental: output.metrics.incremental,
+                            recovery: llRepairs, status: llStatus, incremental: output.metrics.incremental || output.parserMetrics.reusedRules > 0,
                             reused: output.metrics.reusedPrefixTokenCount + output.metrics.reusedSuffixTokenCount,
-                            rebuilt: output.metrics.generatedTokenCount, dimension: .tokens, time: llMedian))
+                            rebuilt: output.metrics.generatedTokenCount, dimension: .tokens, time: llMedian,
+                            parserMetrics: output.parserMetrics, freshTime: median(times["fresh.\(step)"]!)))
                         runs.append(try makeRun(scenario: scenario.id, step: step, source: sample.text,
                             engine: "reference", grammar: "LaTeXLanguage.LaTeXParser/0.2.0@ead59d6",
                             tokens: [], diagnostics: refDiagnostics, recovery: referenceRepairs,
@@ -106,7 +111,12 @@ struct Experiment {
                                 insertions: inserted, expectedInsertions: sample.expectedInsertions,
                                 repairIntentMatches: inserted == sample.expectedInsertions,
                                 repairsRestoreInitialSource: exact, followingParagraphRetained: retained,
-                                cost: repairs.reduce(0) { $0 + $1.cost }, medianNanoseconds: duration))
+                                cost: repairs.reduce(0) { $0 + $1.cost }, medianNanoseconds: duration,
+                                reusedRules: engine == "ll" ? output.parserMetrics.reusedRules : nil,
+                                rebuiltRules: engine == "ll" ? output.parserMetrics.rebuiltRules : nil,
+                                reusedParserTokens: engine == "ll" ? output.parserMetrics.reusedTokens : nil,
+                                recoveryFallback: engine == "ll" ? output.parserMetrics.recoveryFallback : nil,
+                                freshMedianNanoseconds: engine == "ll" ? median(times["fresh.\(step)"]!) : nil))
                         }
                     }
                     old = sample.text
@@ -114,23 +124,25 @@ struct Experiment {
             }
         }
 
-        return (try .init(id: "latex-core-ll-protected-v4", title: "LaTeX LL grammar recovery trial", runs: runs,
+        return (try .init(id: "latex-core-ll-state-reuse-v5", title: "LaTeX LL grammar recovery trial", runs: runs,
             metadata: [
                 "buildConfiguration": configuration,
                 "operatingSystem": environment.operatingSystem,
                 "architecture": environment.architecture,
                 "processorCount": String(environment.processorCount),
                 "llRecoveryPolicy": "unmatched group/inline at BREAK or EOF; display at EOF; protect ancestor closers; discard unmatched closers",
-                "llMinimumVersion": "0.5.3",
+                "llMinimumVersion": "0.5.4",
                 "tailRetentionMetric": "TAIL in leaves; scope containment verified separately by focused tests",
                 "reference": "LaTeX-LanguageKit 0.2.0",
                 "referenceCommit": "ead59d6",
                 "referenceStatus": "Accepted means the reference API exported no insertion repairs.",
                 "referenceTokenSnapshot": "Unavailable from the reference API; token array is empty.",
                 "protectedTextPolicy": "Grammar lexical islands: verbatim/verbatim* to exact closer or EOF; URL to unescaped closing brace or line break. Token-boundary lexer restarts.",
-                "candidateRuntime": "Incremental lexing followed by a complete LL recovery parse.",
+                "candidateRuntime": "Incremental lexing and clean completed-rule memoization; unmatched boundaries force a normal recovery parse.",
                 "candidateEnvironmentPolicy": "Complete literal CST environment pairs must match case-sensitively; closing-name replacements owned by LaTeXLanguage.",
                 "boundary": "Lexer, token adaptation, parser update and environment validation; construction, edit inference, fresh checks and encoding excluded.",
+                "parserReuse": "Accepted syntax only; exact token/gap and lookahead proof; UTF-16 range relocation; language constraints rerun.",
+                "freshTiming": "Full lexer plus stateless LL parse; engine construction excluded; not an isolated parser speedup measurement.",
                 "iterations": String(iterations), "warmups": "2",
                 "executionOrder": "LL followed by reference",
                 "quality": "Insertion spelling, exact source restoration and TAIL tree membership are separate observations.",

@@ -2,6 +2,7 @@ import Foundation
 import Grammar
 import LanguageExperimentProtocol
 import LaTeXLanguage
+import LL_Parsing
 
 struct Observation: Codable {
     let scenario: String
@@ -16,6 +17,11 @@ struct Observation: Codable {
     let followingParagraphRetained: Bool
     let cost: Int
     let medianNanoseconds: UInt64
+    var reusedRules: Int? = nil
+    var rebuiltRules: Int? = nil
+    var reusedParserTokens: Int? = nil
+    var recoveryFallback: Bool? = nil
+    var freshMedianNanoseconds: UInt64? = nil
 }
 
 func signature(_ syntax: LaTeXSyntax) -> [String] {
@@ -107,7 +113,8 @@ func makeRun(scenario: String, step: Int, source: String, engine: String, gramma
              tokens: [ExperimentToken], diagnostics: [ExperimentDiagnostic],
              recovery: [ExperimentRecoveryEdit], status: ExperimentParseStatus,
              incremental: Bool, reused: Int, rebuilt: Int, dimension: ReuseDimension,
-             time: UInt64) throws -> ParseExperimentRun {
+             time: UInt64, parserMetrics: LLParserReuseMetrics? = nil,
+             freshTime: UInt64? = nil) throws -> ParseExperimentRun {
     let document = try DocumentRevision(uri: "experiment://latex/\(scenario)", languageID: "latex",
         revision: UInt64(step + 1), coordinateSpace: .utf16, sourceLength: source.utf16.count,
         sourceFingerprint: StableFingerprint.fnv1a64(source))
@@ -117,13 +124,19 @@ func makeRun(scenario: String, step: Int, source: String, engine: String, gramma
     let identity = try ExperimentEngineIdentity(id: engine,
         displayName: engine == "ll" ? "LL grammar" : "Reference delimiters",
         algorithm: engine == "ll" ? "LL(1)" : "delimiter stack",
-        implementation: engine == "ll" ? "LL-Parsing 0.5.3 + LaTeX environment-name validation" : "LaTeX-LanguageKit 0.2.0")
+        implementation: engine == "ll" ? "LL-Parsing 0.5.4 + native clean-rule reuse + LaTeX validation" : "LaTeX-LanguageKit 0.2.0")
+    var evidence: [ReuseMeasurement] = [try .init(dimension: dimension, reused: reused, rebuilt: rebuilt,
+        strategy: engine == "ll" ? "restart-and-converge" : "line-checkpoints")]
+    if let parserMetrics {
+        evidence.append(try .init(dimension: .parserStates, reused: parserMetrics.reusedRules,
+            rebuilt: parserMetrics.rebuiltRules, strategy: "clean-completed-rule-memoization"))
+    }
+    var timings = [try ExperimentMeasurement(name: "update", value: time, unit: "nanoseconds")]
+    if let freshTime { timings.append(try .init(name: "freshUpdate", value: freshTime, unit: "nanoseconds")) }
     return try .init(id: "\(scenario).\(step).\(engine)", source: .init(document: document, text: source),
         grammar: artifact, tokenSnapshot: .init(document: document, grammar: artifact, tokens: tokens),
         execution: .init(requested: identity, effective: identity), disposition: .completed, status: status,
         diagnostics: diagnostics, recovery: .init(edits: recovery),
         reuse: .init(incremental: incremental, baseRevision: incremental ? UInt64(step) : nil,
-            measurements: [.init(dimension: dimension, reused: reused, rebuilt: rebuilt,
-                                 strategy: engine == "ll" ? "restart-and-converge" : "line-checkpoints")]),
-        measurements: [.init(name: "update", value: time, unit: "nanoseconds")])
+            measurements: evidence), measurements: timings)
 }
