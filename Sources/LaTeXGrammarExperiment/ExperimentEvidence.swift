@@ -30,7 +30,8 @@ func median(_ values: [UInt64]) -> UInt64 {
 
 private func spelling(_ terminal: Terminal) -> String {
     guard case .string(let name) = terminal else { return terminal.description }
-    return ["OPEN": "{", "CLOSE": "}", "MATH": "$", "DISPLAY": "$$",
+    return ["VERBATIM_END": "\\end{verbatim}", "VERBATIM_STAR_END": "\\end{verbatim*}",
+            "URL_CLOSE": "}", "OPEN": "{", "CLOSE": "}", "MATH": "$", "DISPLAY": "$$",
             "PAREN_CLOSE": "\\)", "BRACKET_CLOSE": "\\]", "END": "\\end",
             "PAREN_OPEN": "\\(", "BRACKET_OPEN": "\\["][name] ?? name
 }

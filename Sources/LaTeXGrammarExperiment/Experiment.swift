@@ -114,7 +114,7 @@ struct Experiment {
             }
         }
 
-        return (try .init(id: "latex-core-ll-environments-v3", title: "LaTeX LL grammar recovery trial", runs: runs,
+        return (try .init(id: "latex-core-ll-protected-v4", title: "LaTeX LL grammar recovery trial", runs: runs,
             metadata: [
                 "buildConfiguration": configuration,
                 "operatingSystem": environment.operatingSystem,
@@ -127,6 +127,7 @@ struct Experiment {
                 "referenceCommit": "ead59d6",
                 "referenceStatus": "Accepted means the reference API exported no insertion repairs.",
                 "referenceTokenSnapshot": "Unavailable from the reference API; token array is empty.",
+                "protectedTextPolicy": "Grammar lexical islands: verbatim/verbatim* to exact closer or EOF; URL to unescaped closing brace or line break. Token-boundary lexer restarts.",
                 "candidateRuntime": "Incremental lexing followed by a complete LL recovery parse.",
                 "candidateEnvironmentPolicy": "Complete literal CST environment pairs must match case-sensitively; closing-name replacements owned by LaTeXLanguage.",
                 "boundary": "Lexer, token adaptation, parser update and environment validation; construction, edit inference, fresh checks and encoding excluded.",

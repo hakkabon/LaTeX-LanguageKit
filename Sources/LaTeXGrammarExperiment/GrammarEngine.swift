@@ -14,6 +14,13 @@ struct GrammarEngine {
     /// Language policy declares the boundaries; LL owns stack unwinding and
     /// repair construction. Pair indexing leaves valid multiline scopes alone.
     private let recoveryBoundaries: [LLRecoveryBoundary] = [
+        // A URL body is a lexical island: percent signs, math delimiters and
+        // commands inside it never reach ordinary LaTeX productions. Complete
+        // URLs are atomic; URL_CLOSE is a synthetic-only recovery terminal
+        // so ordinary group-closer indexing cannot steal their braces. A line
+        // break ends an unfinished URL so recovery can preserve later prose.
+        .init(scope: .init(name: "url"), opening: .string(string: "URL_BODY"), closing: .string(string: "URL_CLOSE"),
+              synchronization: [.string(string: "BREAK"), .meta(.eof)]),
         .init(scope: .init(name: "group"), opening: .string(string: "OPEN"), closing: .string(string: "CLOSE"),
               synchronization: [.string(string: "BREAK"), .meta(.eof)], discardUnmatchedClosing: true),
         .init(scope: .init(name: "inlineDollar"), opening: .string(string: "MATH"), closing: .string(string: "MATH"),
@@ -39,7 +46,9 @@ struct GrammarEngine {
         let grammar = Grammar(productions: lowered.0, start: NonTerminal(name: lowered.start),
                               lexicalTokens: lowered.lexical)
         parser = LLParser(grammar: grammar)
-        let scanner = try GrammarDrivenLexer(specification: reader.lexicalSpecification, restartPolicy: .lineStart)
+        // Protected tokens cross line breaks. Restart at the token opener,
+        // including when an edit removes its closing environment marker.
+        let scanner = try GrammarDrivenLexer(specification: reader.lexicalSpecification, restartPolicy: .tokenBoundary)
         tokenizer = RestartAndConvergeTokenizer(scanner: scanner)
     }
 

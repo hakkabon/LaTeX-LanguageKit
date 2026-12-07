@@ -238,5 +238,71 @@
         "expectedInsertions": []
       }
     ]
+  },
+  {
+    "id": "protected-verbatim",
+    "samples": [
+      {
+        "text": "\\begin{verbatim}\n{ $ % \\end{wrong}\n😀 raw\nTAIL\n\\end{verbatim}",
+        "shouldAccept": true,
+        "expectedInsertions": []
+      },
+      {
+        "text": "\\begin{verbatim}\n{ $ % \\end{wrong}\n😀 raw\nTAIL\n",
+        "shouldAccept": false,
+        "expectedInsertions": [
+          "\\end{verbatim}"
+        ]
+      },
+      {
+        "text": "\\begin{verbatim}\n{ $ % \\end{wrong}\n😀 raw\nTAIL\n\\end{verbatim}",
+        "shouldAccept": true,
+        "expectedInsertions": []
+      }
+    ]
+  },
+  {
+    "id": "protected-verbatim-star",
+    "samples": [
+      {
+        "text": "\\begin{verbatim*}\n{ $ % \\end{wrong}\n😀 raw\nTAIL\n\\end{verbatim*}",
+        "shouldAccept": true,
+        "expectedInsertions": []
+      },
+      {
+        "text": "\\begin{verbatim*}\n{ $ % \\end{wrong}\n😀 raw\nTAIL\n",
+        "shouldAccept": false,
+        "expectedInsertions": [
+          "\\end{verbatim*}"
+        ]
+      },
+      {
+        "text": "\\begin{verbatim*}\n{ $ % \\end{wrong}\n😀 raw\nTAIL\n\\end{verbatim*}",
+        "shouldAccept": true,
+        "expectedInsertions": []
+      }
+    ]
+  },
+  {
+    "id": "protected-url",
+    "samples": [
+      {
+        "text": "\\url{https://example.org/a%20?q=$x潮}\r\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": []
+      },
+      {
+        "text": "\\url{https://example.org/a%20?q=$x潮\r\nTAIL",
+        "shouldAccept": false,
+        "expectedInsertions": [
+          "}"
+        ]
+      },
+      {
+        "text": "\\url{https://example.org/a%20?q=$x潮}\r\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": []
+      }
+    ]
   }
 ]

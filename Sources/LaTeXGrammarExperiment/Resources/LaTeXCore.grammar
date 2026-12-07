@@ -1,6 +1,12 @@
 > document
 
 lexical {
+    token VERBATIM_BODY = /\\begin\{verbatim\}(?:(?!\\end\{verbatim\})[\s\S])*/;
+    token VERBATIM_STAR_BODY = /\\begin\{verbatim\*\}(?:(?!\\end\{verbatim\*\})[\s\S])*/;
+    token VERBATIM_END = /\\end\{verbatim\}/;
+    token VERBATIM_STAR_END = /\\end\{verbatim\*\}/;
+    token URL = /\\url(?![A-Za-z])\{(?:\\[^\r\n]|[^\\}\r\n])*\}/;
+    token URL_BODY = /\\url(?![A-Za-z])\{(?:\\[^\r\n]|[^\\}\r\n])*/;
     token BEGIN = /\\begin/;
     token END = /\\end/;
     token FORMAT = /\\(?:textbf|emph|textit|texttt|section|subsection|subsubsection)/;
@@ -21,15 +27,19 @@ lexical {
 
 <document> ::= <items>
 <items> ::= <item> <items> | ε
-<item> ::= <atom> | 'BREAK' | <environment> | <inlineDollar> | <displayDollar>
+<item> ::= <verbatim> | <verbatimStar> | <atom> | 'BREAK' | <environment> | <inlineDollar> | <displayDollar>
          | <inlineParen> | <displayBracket>
 <inlineDollar> ::= 'MATH' <inline> 'MATH'
 <inlineParen> ::= 'PAREN_OPEN' <inline> 'PAREN_CLOSE'
 <displayDollar> ::= 'DISPLAY' <display> 'DISPLAY'
 <displayBracket> ::= 'BRACKET_OPEN' <display> 'BRACKET_CLOSE'
-<atom> ::= 'TEXT' | 'COMMAND' | <group> | 'FORMAT' <group> | 'FRAC' <group> <group>
+<atom> ::= 'URL' | <url> | 'TEXT' | 'COMMAND' | <group> | 'FORMAT' <group> | 'FRAC' <group> <group>
 <group> ::= 'OPEN' <items> 'CLOSE'
 <environment> ::= 'BEGIN' <name> <items> 'END' <name>
 <name> ::= 'OPEN' 'TEXT' 'CLOSE'
 <inline> ::= <atom> <inline> | 'BREAK' <inline> | ε
 <display> ::= <atom> <display> | 'BREAK' <display> | ε
+
+<verbatim> ::= 'VERBATIM_BODY' 'VERBATIM_END'
+<verbatimStar> ::= 'VERBATIM_STAR_BODY' 'VERBATIM_STAR_END'
+<url> ::= 'URL_BODY' 'URL_CLOSE'
