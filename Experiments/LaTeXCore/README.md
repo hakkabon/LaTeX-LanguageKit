@@ -1,14 +1,18 @@
 # LaTeX grammar recovery experiment
 
-The results favor retaining the current delimiter parser for editor use.
-The LL prototype needs synchronization, environment-name validation and
-incremental parser-state adoption before another production-adoption trial.
+This document preserves the original LL recovery baseline. The subsequent
+[recovery-boundary increment](RecoveryBoundaries.md) improves synchronization
+and paragraph preservation. Environment-name validation and parser-state reuse
+remain adoption gates; the production delimiter parser is retained.
 
 ## Base and reproduction
 
 This experiment is based on LaTeX-LanguageKit 0.2.0 at `ead59d6`. The
-production files in `Sources/LaTeXLanguage` match that commit. The LL
-dependency belongs to the experiment executable.
+reference parser implementation still matches that commit; newer project and
+LSP APIs are outside this comparison. The LL dependency belongs to the experiment
+executable. To reproduce this original baseline, use a clean checkout of the
+`0.3.0` experiment release; the commands below produce the follow-up when run
+from the current checkout.
 
 ```sh
 swift test -c release
@@ -94,7 +98,7 @@ The table reports the median interrupted-update time and generated LL tokens.
 These measurements cover the parser update boundary. Window scheduling,
 highlighting and preview rendering have their own ModEdit benchmark.
 
-## Next adoption gate
+## Original adoption gates
 
 1. Validate environment names in the kit.
 2. Add language-supplied synchronization boundaries to shared recovery and

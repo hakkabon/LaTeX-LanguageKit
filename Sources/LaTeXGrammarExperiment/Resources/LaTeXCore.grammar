@@ -21,12 +21,15 @@ lexical {
 
 <document> ::= <items>
 <items> ::= <item> <items> | ε
-<item> ::= <atom> | 'BREAK' | <environment> | 'MATH' <inline> 'MATH'
-         | 'DISPLAY' <display> 'DISPLAY' | 'PAREN_OPEN' <inline> 'PAREN_CLOSE'
-         | 'BRACKET_OPEN' <display> 'BRACKET_CLOSE'
+<item> ::= <atom> | 'BREAK' | <environment> | <inlineDollar> | <displayDollar>
+         | <inlineParen> | <displayBracket>
+<inlineDollar> ::= 'MATH' <inline> 'MATH'
+<inlineParen> ::= 'PAREN_OPEN' <inline> 'PAREN_CLOSE'
+<displayDollar> ::= 'DISPLAY' <display> 'DISPLAY'
+<displayBracket> ::= 'BRACKET_OPEN' <display> 'BRACKET_CLOSE'
 <atom> ::= 'TEXT' | 'COMMAND' | <group> | 'FORMAT' <group> | 'FRAC' <group> <group>
 <group> ::= 'OPEN' <items> 'CLOSE'
 <environment> ::= 'BEGIN' <name> <items> 'END' <name>
 <name> ::= 'OPEN' 'TEXT' 'CLOSE'
-<inline> ::= <atom> <inline> | ε
+<inline> ::= <atom> <inline> | 'BREAK' <inline> | ε
 <display> ::= <atom> <display> | 'BREAK' <display> | ε

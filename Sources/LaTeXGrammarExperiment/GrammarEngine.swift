@@ -9,6 +9,20 @@ import Parser
 struct GrammarEngine {
     let grammarText: String
     let parser: LLParser
+    /// Language policy declares the boundaries; LL owns stack unwinding and
+    /// repair construction. Pair indexing leaves valid multiline scopes alone.
+    private let recoveryBoundaries: [LLRecoveryBoundary] = [
+        .init(scope: .init(name: "group"), opening: .string(string: "OPEN"), closing: .string(string: "CLOSE"),
+              synchronization: [.string(string: "BREAK"), .meta(.eof)], discardUnmatchedClosing: true),
+        .init(scope: .init(name: "inlineDollar"), opening: .string(string: "MATH"), closing: .string(string: "MATH"),
+              synchronization: [.string(string: "BREAK"), .meta(.eof)]),
+        .init(scope: .init(name: "inlineParen"), opening: .string(string: "PAREN_OPEN"), closing: .string(string: "PAREN_CLOSE"),
+              synchronization: [.string(string: "BREAK"), .meta(.eof)], discardUnmatchedClosing: true),
+        .init(scope: .init(name: "displayDollar"), opening: .string(string: "DISPLAY"), closing: .string(string: "DISPLAY"),
+              synchronization: [.meta(.eof)]),
+        .init(scope: .init(name: "displayBracket"), opening: .string(string: "BRACKET_OPEN"), closing: .string(string: "BRACKET_CLOSE"),
+              synchronization: [.meta(.eof)], discardUnmatchedClosing: true),
+    ]
     var tokenizer: RestartAndConvergeTokenizer<GrammarDrivenLexer>
 
     init() throws {
@@ -29,7 +43,7 @@ struct GrammarEngine {
 
     mutating func parse(_ source: String, revision: UInt64, edit: IncrementalLexerEdit?) -> Output {
         let lexed = tokenizer.tokenize(revision: revision, text: source, edit: edit)
-        let result = parser.parseWithRecovery(stream: Stream(source: source, tokens: lexed.output.tokens))
+        let result = parser.parseWithRecovery(stream: Stream(source: source, tokens: lexed.output.tokens), boundaries: recoveryBoundaries)
         return Output(source: source, tokens: lexed.output.tokens, result: result,
                       lexicalDiagnostics: lexed.output.diagnostics, metrics: lexed.metrics)
     }

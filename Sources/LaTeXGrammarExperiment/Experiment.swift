@@ -114,12 +114,15 @@ struct Experiment {
             }
         }
 
-        return (try .init(id: "latex-core-ll-v1", title: "LaTeX LL grammar recovery trial", runs: runs,
+        return (try .init(id: "latex-core-ll-boundaries-v2", title: "LaTeX LL grammar recovery trial", runs: runs,
             metadata: [
                 "buildConfiguration": configuration,
                 "operatingSystem": environment.operatingSystem,
                 "architecture": environment.architecture,
                 "processorCount": String(environment.processorCount),
+                "llRecoveryPolicy": "unmatched group/inline at BREAK or EOF; display at EOF; protect ancestor closers; discard unmatched closers",
+                "llMinimumVersion": "0.5.3",
+                "tailRetentionMetric": "TAIL in leaves; scope containment verified separately by focused tests",
                 "reference": "LaTeX-LanguageKit 0.2.0",
                 "referenceCommit": "ead59d6",
                 "referenceStatus": "Accepted means the reference API exported no insertion repairs.",
