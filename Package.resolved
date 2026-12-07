@@ -1,5 +1,5 @@
 {
-  "originHash": "2621942dc133bdcea129152e0af7949e45b1256881b5c331194319ad8a11b10a",
+  "originHash": "f06c34391a3a041e72bd5c775f4d0f7a561c236947d87a92c564190d89dce952",
   "pins": [
     {
       "identity": "bibtex-languagekit",
@@ -60,8 +60,8 @@
       "kind": "remoteSourceControl",
       "location": "https://github.com/hakkabon/Language-Tooling.git",
       "state": {
-        "revision": "3a5081c803fcda16b5823f2bd7687b1b32e1bbcd",
-        "version": "0.10.2"
+        "revision": "9c923720e3f32ceda605f88d063e86279c19d241",
+        "version": "0.10.4"
       }
     },
     {

@@ -126,3 +126,11 @@ expose ModEdit's quick-fix UI through `textDocument/codeAction`. Expand the wire
 surface only after proving the next workflow. The framing/dispatch target is
 separate from language analysis so a second proven language can justify moving
 shared transport code into Language-Tooling later.
+
+## Shared wire transport
+
+The existing `LaTeXLanguageServer.LSPFrameDecoder` name is preserved as a public
+alias of `LanguageToolingLSP.LSPFrameDecoder`. The executable now uses the same
+stdio driver as the Markdown server, including byte-based lengths, fragmented
+reads and stderr-only transport failures. LaTeX project analysis, root/include
+handling and citation behavior remain owned by this package.
