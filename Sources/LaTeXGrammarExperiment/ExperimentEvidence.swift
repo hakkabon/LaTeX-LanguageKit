@@ -36,7 +36,7 @@ private func spelling(_ terminal: Terminal) -> String {
 }
 
 func repairs(_ output: GrammarEngine.Output) throws -> [ExperimentRecoveryEdit] {
-    try output.result.recoveryEdits.enumerated().map { index, repair in
+    var edits: [ExperimentRecoveryEdit] = try output.result.recoveryEdits.enumerated().map { index, repair in
         let kind: ExperimentRecoveryKind
         let name: String
         let position: Int
@@ -64,6 +64,21 @@ func repairs(_ output: GrammarEngine.Output) throws -> [ExperimentRecoveryEdit] 
         return try .init(sequence: index, kind: kind, tokenKind: name,
                          range: .init(location: start, length: end - start), cost: max(1, count))
     }
+    for (ordinal, mismatch) in output.environmentMismatches.enumerated() {
+        // The shared experiment schema has insert/delete/skip, not replace.
+        // Encode one semantic name correction as a whole-tag delete followed
+        // by insertion at its end. Cost remains one (1 + 0), and both actions
+        // link to the same diagnostic. The provider repair itself is name-only.
+        let id = "ll.\(output.result.diagnostics.count - output.environmentMismatches.count + ordinal)"
+        let range = mismatch.closingCommandRange
+        edits.append(try .init(sequence: edits.count, kind: .delete,
+            tokenKind: "\\end{\(mismatch.closingName)}",
+            range: .init(location: range.location, length: range.length), cost: 1, diagnosticIDs: [id]))
+        edits.append(try .init(sequence: edits.count, kind: .insert,
+            tokenKind: "\\end{\(mismatch.openingName)}",
+            range: .init(location: range.upperBound, length: 0), cost: 0, diagnosticIDs: [id]))
+    }
+    return edits
 }
 
 /// Apply original-coordinate repairs, preserving insertion order at a shared
@@ -101,7 +116,7 @@ func makeRun(scenario: String, step: Int, source: String, engine: String, gramma
     let identity = try ExperimentEngineIdentity(id: engine,
         displayName: engine == "ll" ? "LL grammar" : "Reference delimiters",
         algorithm: engine == "ll" ? "LL(1)" : "delimiter stack",
-        implementation: engine == "ll" ? "LL-Parsing 0.5.2" : "LaTeX-LanguageKit 0.2.0")
+        implementation: engine == "ll" ? "LL-Parsing 0.5.3 + LaTeX environment-name validation" : "LaTeX-LanguageKit 0.2.0")
     return try .init(id: "\(scenario).\(step).\(engine)", source: .init(document: document, text: source),
         grammar: artifact, tokenSnapshot: .init(document: document, grammar: artifact, tokens: tokens),
         execution: .init(requested: identity, effective: identity), disposition: .completed, status: status,

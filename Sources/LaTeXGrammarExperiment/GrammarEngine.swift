@@ -2,10 +2,12 @@ import Foundation
 import Grammar
 import Lexer
 import LL_Parsing
+import LaTeXLanguage
 import Parser
 
 /// The candidate uses the ecosystem grammar reader and lexer. Only the
-/// category-to-Terminal adapter belongs to the experiment.
+/// category-to-Terminal adapter and candidate orchestration belong here;
+/// environment-name constraints are owned by LaTeXLanguage.
 struct GrammarEngine {
     let grammarText: String
     let parser: LLParser
@@ -43,8 +45,20 @@ struct GrammarEngine {
 
     mutating func parse(_ source: String, revision: UInt64, edit: IncrementalLexerEdit?) -> Output {
         let lexed = tokenizer.tokenize(revision: revision, text: source, edit: edit)
-        let result = parser.parseWithRecovery(stream: Stream(source: source, tokens: lexed.output.tokens), boundaries: recoveryBoundaries)
-        return Output(source: source, tokens: lexed.output.tokens, result: result,
+        let syntax = parser.parseWithRecovery(stream: Stream(source: source, tokens: lexed.output.tokens), boundaries: recoveryBoundaries)
+        let names = LaTeXEnvironmentValidator().validate(syntax.tree, source: source)
+        let diagnostics = names.map { mismatch in
+            let lower = String.Index(utf16Offset: mismatch.closingNameRange.location, in: source)
+            let upper = String.Index(utf16Offset: mismatch.closingNameRange.upperBound, in: source)
+            return ParseDiagnostic(reason: .unmatchedPattern, message: mismatch.diagnostic.message,
+                range: lower..<upper, expected: [.string(string: mismatch.openingName)],
+                found: .string(string: mismatch.closingName), source: source)
+        }
+        // LL recognizes structural syntax; the candidate accepts input only
+        // after its language-owned name constraints have passed as well.
+        let result = LLParseResult(status: syntax.status == .accepted && !names.isEmpty ? .recovered : syntax.status,
+            tree: syntax.tree, diagnostics: syntax.diagnostics + diagnostics, recoveryEdits: syntax.recoveryEdits)
+        return Output(source: source, tokens: lexed.output.tokens, result: result, environmentMismatches: names,
                       lexicalDiagnostics: lexed.output.diagnostics, metrics: lexed.metrics)
     }
 
@@ -52,6 +66,9 @@ struct GrammarEngine {
         let source: String
         let tokens: [GrammarLexicalToken]
         let result: LLParseResult
+        /// Semantic replacements stay range-based rather than pretending to be
+        /// LL terminal insertions. Experiment export projects them separately.
+        let environmentMismatches: [LaTeXEnvironmentNameMismatch]
         let lexicalDiagnostics: [GrammarLexicalDiagnostic]
         let metrics: RestartAndConvergeMetrics
 
@@ -80,11 +97,14 @@ struct GrammarEngine {
         var retainsFollowingParagraph: Bool { treeFacts.retainsTail }
 
         var signature: [String] {
-            tokens.map { "\($0.kind)|\($0.lexeme)|\($0.range)" }
-                + lexicalDiagnostics.map { "\($0.message)|\($0.range)" }
-                + result.diagnostics.map { "\($0.reason)|\($0.tokenIndex ?? -1)|\($0.expected)" }
-                + result.recoveryEdits.map(\.description)
-                + [result.status.rawValue] + treeFacts.signature
+            var parts = tokens.map { "\($0.kind)|\($0.lexeme)|\($0.range)" }
+            parts += lexicalDiagnostics.map { "\($0.message)|\($0.range)" }
+            parts += result.diagnostics.map { "\($0.reason)|\($0.tokenIndex ?? -1)|\($0.expected)" }
+            parts += result.recoveryEdits.map(\.description)
+            parts += environmentMismatches.map { "environment:\($0.openingName):\($0.closingName):\($0.closingNameRange)" }
+            parts.append(result.status.rawValue)
+            parts += treeFacts.signature
+            return parts
         }
     }
 }

@@ -2,8 +2,9 @@
 
 This document preserves the original LL recovery baseline. The subsequent
 [recovery-boundary increment](RecoveryBoundaries.md) improves synchronization
-and paragraph preservation. Environment-name validation and parser-state reuse
-remain adoption gates; the production delimiter parser is retained.
+and paragraph preservation. The next [environment-name increment](EnvironmentNames.md)
+validates complete CST pairs. Protected bodies and parser-state reuse remain
+adoption gates; the production delimiter parser is retained.
 
 ## Base and reproduction
 

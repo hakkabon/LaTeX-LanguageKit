@@ -84,3 +84,7 @@ grammar identity, policy and reuse metadata, plus compact observations. Parser
 reuse remains zero: only lexer token reuse is claimed for the LL candidate.
 Environment names, protected literal bodies, native parser reuse and an agreed
 editing-latency budget remain gates before production adoption.
+
+## Environment-name follow-up
+
+The results above remain the boundary-only baseline. See [EnvironmentNames.md](EnvironmentNames.md) for the subsequent language-owned CST name validation. LL-Parsing 0.5.3 is now publicly available.

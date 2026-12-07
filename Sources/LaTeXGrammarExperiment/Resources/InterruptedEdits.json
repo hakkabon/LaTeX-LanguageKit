@@ -142,7 +142,9 @@
       {
         "text": "\\begin{align}x\\end{other}\nTAIL",
         "shouldAccept": false,
-        "expectedInsertions": []
+        "expectedInsertions": [
+          "\\end{align}"
+        ]
       },
       {
         "text": "\\begin{align}x\\end{align}\nTAIL",

@@ -114,7 +114,7 @@ struct Experiment {
             }
         }
 
-        return (try .init(id: "latex-core-ll-boundaries-v2", title: "LaTeX LL grammar recovery trial", runs: runs,
+        return (try .init(id: "latex-core-ll-environments-v3", title: "LaTeX LL grammar recovery trial", runs: runs,
             metadata: [
                 "buildConfiguration": configuration,
                 "operatingSystem": environment.operatingSystem,
@@ -128,12 +128,12 @@ struct Experiment {
                 "referenceStatus": "Accepted means the reference API exported no insertion repairs.",
                 "referenceTokenSnapshot": "Unavailable from the reference API; token array is empty.",
                 "candidateRuntime": "Incremental lexing followed by a complete LL recovery parse.",
-                "candidateEnvironmentPolicy": "Name matching requires language-owned validation.",
-                "boundary": "Lexer, token adaptation and parser update; construction, edit inference, fresh checks and encoding excluded.",
+                "candidateEnvironmentPolicy": "Complete literal CST environment pairs must match case-sensitively; closing-name replacements owned by LaTeXLanguage.",
+                "boundary": "Lexer, token adaptation, parser update and environment validation; construction, edit inference, fresh checks and encoding excluded.",
                 "iterations": String(iterations), "warmups": "2",
                 "executionOrder": "LL followed by reference",
                 "quality": "Insertion spelling, exact source restoration and TAIL tree membership are separate observations.",
-                "cost": "Insertions and deletions cost one; skips cost their token count. Rejected parses may export zero repairs."
+                "cost": "Syntax inserts/deletes cost one; skips cost token count. One environment-name correction costs one, exported as delete(1)+insert(0). Rejected parses may export zero repairs."
             ]), observations)
     }
 }
