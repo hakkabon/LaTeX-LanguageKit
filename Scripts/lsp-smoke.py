@@ -75,18 +75,24 @@ def run(executable):
             return matches[-1]
 
         try:
-            initialized, _ = request("initialize", {"capabilities": {}}, fragmented=True)
+            initialized, _ = request("initialize", {"capabilities": {"workspace": {"workspaceEdit": {"documentChanges": True}}, "textDocument": {"codeAction": {"codeActionLiteralSupport": {"codeActionKind": {"valueSet": ["quickfix"]}}}}}}, fragmented=True)
             assert initialized["result"]["capabilities"]["positionEncoding"] == "utf-16"
             events = notify("textDocument/didOpen", {"textDocument": {
                 "uri": root.as_uri(), "languageId": "latex", "version": 1, "text": source}})
             assert any("Unresolved citation" in d["message"] for d in diagnostics(events, root.as_uri()))
+            fixed, _ = request("textDocument/codeAction", {"textDocument": {"uri": root.as_uri()},
+                "range": {"start": {"line": 2, "character": 12}, "end": {"line": 2, "character": 12}},
+                "context": {"diagnostics": diagnostics(events, root.as_uri())}})
+            fix = fixed["result"][0]["edit"]["documentChanges"][0]
+            assert fix["textDocument"] == {"uri": root.as_uri(), "version": 1}
+            assert fix["edits"][0]["newText"] == "}"
             events = notify("textDocument/didOpen", {"textDocument": {
                 "uri": bib.as_uri(), "languageId": "bibtex", "version": 1,
                 "text": "😀\n@book{new,title={Buffer}}"}})
             assert all("Unresolved citation" not in d["message"] for d in diagnostics(events, root.as_uri()))
             events = notify("textDocument/didChange", {
                 "textDocument": {"uri": root.as_uri(), "version": 2}, "contentChanges": [
-                    {"range": {"start": {"line": 2, "character": 12}, "end": {"line": 2, "character": 12}}, "text": "}"},
+                    {"range": fix["edits"][0]["range"], "text": fix["edits"][0]["newText"]},
                     {"range": {"start": {"line": 1, "character": 0}, "end": {"line": 1, "character": 2}}, "text": "日本語"}]})
             assert diagnostics(events, root.as_uri()) == []
             events = notify("textDocument/didChange", {
@@ -104,6 +110,27 @@ def run(executable):
             events = notify("textDocument/didClose", {"textDocument": {"uri": root.as_uri()}})
             assert diagnostics(events, root.as_uri()) == []
             assert diagnostics(events, bib.as_uri()) == []
+            # Apply a real two-buffer citation rename using the returned edits.
+            notify("textDocument/didOpen", {"textDocument": {"uri": bib.as_uri(), "languageId": "bibtex", "version": 1, "text": "@book{old,title={Disk}}"}})
+            source = "\\bibliography{refs}\\cite{old}"
+            notify("textDocument/didOpen", {"textDocument": {"uri": root.as_uri(), "languageId": "latex", "version": 1, "text": source}})
+            position = {"line": 0, "character": source.index("old")}
+            refs, _ = request("textDocument/references", {"textDocument": {"uri": root.as_uri()}, "position": position, "context": {"includeDeclaration": True}})
+            assert len(refs["result"]) == 2
+            renamed, _ = request("textDocument/rename", {"textDocument": {"uri": root.as_uri()}, "position": position, "newName": "book"})
+            changes = renamed["result"]["documentChanges"]
+            assert len(changes) == 2
+            for change in changes:
+                assert change["textDocument"]["version"] == 1
+                ordered = sorted(change["edits"], key=lambda e: (e["range"]["start"]["line"], e["range"]["start"]["character"]), reverse=True)
+                events = notify("textDocument/didChange", {"textDocument": {"uri": change["textDocument"]["uri"], "version": 2},
+                    "contentChanges": [{"range": e["range"], "text": e["newText"]} for e in ordered]})
+            assert diagnostics(events, root.as_uri()) == []
+            target, _ = request("textDocument/definition", {"textDocument": {"uri": root.as_uri()}, "position": position})
+            assert target["result"]["range"]["end"]["character"] == 10
+            assert bib.read_text(encoding="utf-8") == "@book{old,title={Disk}}", "Server unexpectedly wrote a file"
+            notify("textDocument/didClose", {"textDocument": {"uri": root.as_uri()}})
+            notify("textDocument/didClose", {"textDocument": {"uri": bib.as_uri()}})
             stopped, _ = request("shutdown")
             assert stopped["result"] is None
             process.stdin.write(frame({"jsonrpc": "2.0", "method": "exit"}))

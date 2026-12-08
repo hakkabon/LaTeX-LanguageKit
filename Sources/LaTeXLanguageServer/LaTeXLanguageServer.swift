@@ -3,6 +3,7 @@ import CoreFoundation
 import LaTeXLanguage
 import BibTeXLanguage
 import LanguageTooling
+import LanguageToolingLSP
 import IncrementalParsing
 
 /// The stdio driver dispatches complete messages serially. Keeping analysis
@@ -11,6 +12,8 @@ import IncrementalParsing
 /// LaTeXProjectSession, LaTeXParser and BibTeXParser.
 public actor LaTeXLanguageServer {
     private enum State { case new, running, shutdown }
+    private var quickFixesEnabled = false
+    private var renameEnabled = false
     private var state = State.new
     public private(set) var terminationStatus: Int32?
     private struct Document {
@@ -22,7 +25,7 @@ public actor LaTeXLanguageServer {
     private struct SyntaxCache {
         var source: String
         var parser: LaTeXParser
-        var diagnostics: [LanguageProviderDiagnostic]
+        var recovery: LaTeXRecoveryTooling
     }
     private var documents: [URL: Document] = [:]
     private var sessions: [URL: LaTeXProjectSession] = [:]
@@ -59,12 +62,17 @@ public actor LaTeXLanguageServer {
                 if let options = params["initializationOptions"] as? [String: Any], let root = options["rootDocument"] {
                     rootDocument = try fileURL(root)
                 }
-                state = .running
-                return encode([success(id, ["capabilities": [
-                    "positionEncoding": "utf-16",
+                let client = params["capabilities"] as? [String: Any] ?? [:]
+                quickFixesEnabled = LSPCodeActions.supportsQuickFixes(client)
+                renameEnabled = LSPCodeActions.supportsVersionedEdits(client)
+                var capabilities: [String: Any] = ["positionEncoding": "utf-16",
                     "textDocumentSync": ["openClose": true, "change": 2, "save": ["includeText": false]],
-                    "definitionProvider": true,
-                ], "serverInfo": ["name": "latex-language-server"]])])
+                    "definitionProvider": true, "referencesProvider": true]
+                if renameEnabled { capabilities["renameProvider"] = ["prepareProvider": true] }
+                if quickFixesEnabled { capabilities["codeActionProvider"] = ["codeActionKinds": ["quickfix"]] }
+                state = .running
+                return encode([success(id, ["capabilities": capabilities,
+                    "serverInfo": ["name": "latex-language-server"]])])
             } catch { return encode([failure(id, -32602, "Invalid initialize parameters")]) }
         }
         guard state == .running else {
@@ -123,6 +131,82 @@ public actor LaTeXLanguageServer {
                 return encode(await refresh())
             case "textDocument/didSave", "workspace/didChangeWatchedFiles":
                 return encode(await refresh())
+            case "textDocument/references", "textDocument/prepareRename", "textDocument/rename":
+                guard let id else { return [] }
+                if method != "textDocument/references", !renameEnabled {
+                    return encode([failure(id, -32601, "Versioned rename is not supported")])
+                }
+                let url = try fileURL(object(params["textDocument"])["uri"])
+                guard let document = documents[url] else { throw Invalid.params }
+                let offset = try position(params["position"], text: document.text)
+                var output = await refresh()
+                let analyses = try bindingContexts(in: url, at: offset)
+                if method == "textDocument/references" {
+                    let context = try object(params["context"])
+                    guard let flag = context["includeDeclaration"] as? NSNumber,
+                          CFGetTypeID(flag) == CFBooleanGetTypeID() else { throw Invalid.params }
+                    var seen = Set<String>()
+                    let targets = analyses.flatMap { $0.references(in: url, at: offset, includeDeclaration: flag.boolValue) }
+                    let locations: [[String: Any]] = targets.compactMap { target in
+                        guard seen.insert("\(target.url.absoluteString):\(target.range)").inserted else { return nil }
+                        return ["uri": uri(target.url), "range": wireRange(.init(target.range.lowerBound, target.range.upperBound), source: target.source)]
+                    }
+                    output.append(success(id, locations))
+                } else if method == "textDocument/prepareRename" {
+                    let target = analyses.first?.prepareRename(in: url, at: offset)
+                    let result: Any
+                    if let target {
+                        result = ["range": ["start": ["line": target.range.start.line, "character": target.range.start.character],
+                            "end": ["line": target.range.end.line, "character": target.range.end.character]], "placeholder": target.placeholder]
+                    } else { result = NSNull() }
+                    output.append(success(id, result))
+                } else {
+                    guard let name = params["newName"] as? String else { throw Invalid.params }
+                    guard !analyses.isEmpty else { throw ToolingRenameError("No unambiguous key at this position") }
+                    if let rootDocument, !contexts.contains(where: { $0.0 == rootDocument }) {
+                        throw ToolingRenameError("Cannot rename without the configured root document")
+                    }
+                    var plans: [ToolingDocumentURI: Set<ToolingTextEdit>] = [:]
+                    for analysis in analyses {
+                        let plan = try analysis.rename(in: url, at: offset, to: name)
+                        for (uri, edits) in plan.changes { plans[uri, default: []].formUnion(edits) }
+                    }
+                    var changes: [[String: Any]] = []
+                    for key in plans.keys.sorted() {
+                        let targetURL = try fileURL(key.rawValue)
+                        guard let source = analyses.compactMap({ $0.sources[targetURL] }).first else { throw Invalid.params }
+                        let edits = plans[key]!.sorted { $0.range.location < $1.range.location }.map {
+                            ["range": wireRange($0.range, source: source), "newText": $0.replacement] as [String: Any]
+                        }
+                        // Closed files use LSP's null version; open buffers always
+                        // use their current client version. The server writes no files.
+                        let version: Any = documents[targetURL].map { $0.version as Any } ?? NSNull()
+                        changes.append(["textDocument": ["uri": uri(targetURL), "version": version], "edits": edits])
+                    }
+                    output.append(success(id, ["documentChanges": changes]))
+                }
+                return encode(output)
+            case "textDocument/codeAction":
+                guard let id else { return [] }
+                let url = try fileURL(object(params["textDocument"])["uri"])
+                guard let document = documents[url] else { throw Invalid.params }
+                guard let rawRange = params["range"] else { throw Invalid.params }
+                let requested = try sourceRange(rawRange, text: document.text)
+                let context = try object(params["context"])
+                guard context["diagnostics"] is [[String: Any]] else { throw Invalid.params }
+                if let raw = context["only"] {
+                    guard let only = raw as? [String] else { throw Invalid.params }
+                    if !only.contains(where: { $0.isEmpty || $0 == "quickfix" }) {
+                        return encode([success(id, [])])
+                    }
+                }
+                guard quickFixesEnabled else { return encode([success(id, [])]) }
+                _ = try syntaxDiagnostics(url: url, text: document.text)
+                guard let recovery = syntax[url]?.recovery else { throw Invalid.params }
+                return encode([success(id, LSPCodeActions.quickFixes(uri: document.uri, version: document.version,
+                    source: document.text, diagnostics: recovery.diagnostics, repairs: recovery.recoveryEdits,
+                    requested: requested, diagnosticSource: "latex-language-server",
+                    replacement: LaTeXRecoveryTooling.recoveryReplacement))])
             case "textDocument/definition":
                 guard let id else { return [] }
                 let url = try fileURL(object(params["textDocument"])["uri"])
@@ -140,6 +224,8 @@ public actor LaTeXLanguageServer {
             default:
                 return id.map { encode([failure($0, -32601, "Method not found: \(method)")]) } ?? []
             }
+        } catch let error as ToolingRenameError {
+            return id.map { encode([failure($0, -32803, error.reason)]) } ?? []
         } catch {
             if let id { return encode([failure(id, -32602, "Invalid parameters for \(method)")]) }
             // Invalid notifications must not receive JSON-RPC responses. Log
@@ -148,6 +234,22 @@ public actor LaTeXLanguageServer {
                 "type": 2, "message": "Rejected \(method): invalid parameters or stale document version",
             ]]])
         }
+    }
+
+    /// A shared bibliography/chapter can belong to several open roots. Merge
+    /// references only when all those contexts agree on the declaration; reject
+    /// a conflicting interpretation instead of silently renaming one project.
+    private func bindingContexts(in url: URL, at offset: Int) throws -> [LaTeXProjectSession.Analysis] {
+        let analyses = contexts.map(\.1).filter { $0.sources[url] != nil }
+        guard let first = analyses.first, first.prepareRename(in: url, at: offset) != nil,
+              let declaration = first.definition(in: url, at: offset) else { return [] }
+        for analysis in analyses {
+            guard analysis.prepareRename(in: url, at: offset) != nil,
+                  analysis.definition(in: url, at: offset) == declaration else {
+                throw ToolingRenameError("Open projects disagree about this key's declaration")
+            }
+        }
+        return analyses
     }
 
     private func refresh() async -> [[String: Any]] {
@@ -212,9 +314,7 @@ public actor LaTeXLanguageServer {
             }
             let text = sources[url] ?? ""
             let diagnostics = (issues[url] ?? []).map { item -> [String: Any] in
-                ["range": wireRange(item.range, source: text), "message": item.message,
-                 "severity": item.severity == .error ? 1 : item.severity == .warning ? 2 : 3,
-                 "source": "latex-language-server"]
+                LSPCodeActions.diagnostic(item, source: text, name: "latex-language-server")
             }
             var params: [String: Any] = ["uri": uri(url), "diagnostics": diagnostics]
             if let document = documents[url] { params["version"] = document.version }
@@ -228,7 +328,7 @@ public actor LaTeXLanguageServer {
     }
 
     private func syntaxDiagnostics(url: URL, text: String) throws -> [LanguageProviderDiagnostic] {
-        if let cached = syntax[url], cached.source == text { return cached.diagnostics }
+        if let cached = syntax[url], cached.source.utf8.elementsEqual(text.utf8) { return cached.recovery.diagnostics }
         var parser = try syntax[url]?.parser ?? LaTeXParser()
         let old = syntax[url]?.source
         // Coalesce even multi-change notifications into one exact edit. The
@@ -238,29 +338,27 @@ public actor LaTeXLanguageServer {
         var suffix = 0
         if let old {
             let before = Array(old), after = Array(text)
-            while prefix < min(before.count, after.count), before[prefix] == after[prefix] { prefix += 1 }
+            // Character equality normalizes Unicode. Exact bytes are necessary:
+            // composed/decomposed spellings can have different UTF-16 widths.
+            func sameSpelling(_ lhs: Character, _ rhs: Character) -> Bool {
+                String(lhs).utf8.elementsEqual(String(rhs).utf8)
+            }
+            while prefix < min(before.count, after.count), sameSpelling(before[prefix], after[prefix]) { prefix += 1 }
             while suffix < min(before.count, after.count) - prefix,
-                  before[before.count - suffix - 1] == after[after.count - suffix - 1] { suffix += 1 }
+                  sameSpelling(before[before.count - suffix - 1], after[after.count - suffix - 1]) { suffix += 1 }
             let start = String(before.prefix(prefix)).utf16.count
             let end = old.utf16.count - String(before.suffix(suffix)).utf16.count
             let replacementLength = text.utf16.count - start - String(after.suffix(suffix)).utf16.count
             let parsed = parser.parse(text, edit: start..<end, replacementLength: replacementLength)
-            let diagnostics = repairDiagnostics(parsed)
-            syntax[url] = .init(source: text, parser: parser, diagnostics: diagnostics)
-            return diagnostics
+            let recovery = LaTeXRecoveryTooling(parsed)
+            syntax[url] = .init(source: text, parser: parser, recovery: recovery)
+            return recovery.diagnostics
         }
-        let diagnostics = repairDiagnostics(parser.parse(text))
-        syntax[url] = .init(source: text, parser: parser, diagnostics: diagnostics)
-        return diagnostics
+        let recovery = LaTeXRecoveryTooling(parser.parse(text))
+        syntax[url] = .init(source: text, parser: parser, recovery: recovery)
+        return recovery.diagnostics
     }
 
-    private func repairDiagnostics(_ syntax: LaTeXSyntax) -> [LanguageProviderDiagnostic] {
-        syntax.recovery.events.compactMap { event in
-            guard case .insert(let delimiter, let offset) = event.action else { return nil }
-            return .init(id: event.id, severity: .warning, message: "Missing \(delimiter.rawValue)",
-                         range: .init(location: offset, length: 0))
-        }
-    }
     private func isTeX(_ url: URL) -> Bool {
         if let document = documents[url] { return ["latex", "tex", "plaintex"].contains(document.language) }
         return url.pathExtension.lowercased() != "bib"
@@ -292,6 +390,11 @@ public actor LaTeXLanguageServer {
         guard let line = integer(item["line"]), let character = integer(item["character"]),
               line >= 0, character >= 0,
               let offset = SourceLineMap(text).offset(of: .init(line: line, character: character)) else { throw Invalid.params }
+        let units = Array(text.utf16)
+        if offset > 0 && offset < units.count,
+           (0xD800...0xDBFF).contains(units[offset - 1]), (0xDC00...0xDFFF).contains(units[offset]) {
+            throw Invalid.params
+        }
         return offset
     }
     private func sourceRange(_ value: Any, text: String) throws -> SourceRange {

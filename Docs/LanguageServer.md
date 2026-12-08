@@ -119,13 +119,10 @@ facts are reused. Forming the current text/difference and publishing diagnostics
 still visits source data; this is not a rope or a claim of sublinear end-to-end
 scheduling. Changed BibTeX files use the kit's existing full parse.
 
-Completion, hover, semantic tokens, formatting, rename, code actions, pull
-diagnostics, transports other than stdio and workspace-wide discovery are not
-advertised. Recovery repairs appear as diagnostics; the server does not yet
-expose ModEdit's quick-fix UI through `textDocument/codeAction`. Expand the wire
-surface only after proving the next workflow. The framing/dispatch target is
-separate from language analysis so a second proven language can justify moving
-shared transport code into Language-Tooling later.
+Completion, hover, semantic tokens, formatting, pull diagnostics, transports
+other than stdio and workspace-wide discovery are not advertised. Recovery,
+reference and rename policies are language-owned, while framing, stdio and
+versioned recovery-action encoding are shared through LanguageToolingLSP.
 
 ## Shared wire transport
 
@@ -134,3 +131,35 @@ alias of `LanguageToolingLSP.LSPFrameDecoder`. The executable now uses the same
 stdio driver as the Markdown server, including byte-based lengths, fragmented
 reads and stderr-only transport failures. LaTeX project analysis, root/include
 handling and citation behavior remain owned by this package.
+
+## Recovery actions, references and rename
+
+The server offers `textDocument/codeAction` quick fixes for parser insertions:
+missing braces, math delimiters and environment closers. LaTeXRecoveryTooling
+supplies exactly the diagnostics/repairs used by ModEdit. Literal code actions
+and `workspace.workspaceEdit.documentChanges` must both be supported by the
+client. Returned edits carry its current document version.
+
+`textDocument/references` honors `includeDeclaration` for literal label/ref and
+citation bindings. `textDocument/prepareRename` and `textDocument/rename` use
+LaTeXProjectSession.Analysis, including queries on bibliography entry keys.
+Labels and citation keys are separate namespaces. Multi-citation commands edit
+only the selected key. Verbatim examples, comments and literal URL/path bodies
+are excluded by the CST-derived command analysis.
+
+Rename requires versioned document changes. Open files carry their client version;
+closed files use LSP's null version after refreshing disk content. The client
+applies the workspace edit; the server never writes files. All affected known
+open project contexts must agree about the declaration. Duplicate keys, a target
+name already declared, capture of an unresolved reference, incomplete constructs
+and missing include/bibliography files reject the operation without partial edits.
+
+The supported closure is the loaded literal include/bibliography graph, not a
+recursive workspace search or a TeX expansion engine. Key names must contain only
+letters, digits or _:.-. Macro-generated keys/includes and BibTeX crossref/xdata
+bindings are outside this trial. Only the supported `\label`/`\ref` and citation
+command family participates; this does not introduce additional reference macros.
+
+In the Neovim callback above, add `vim.lsp.buf.references`, `vim.lsp.buf.rename`
+and `vim.lsp.buf.code_action` mappings as desired. The smoke test applies a brace
+repair and a citation rename to two unsaved buffers and verifies bindings afterward.

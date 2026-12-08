@@ -13,7 +13,7 @@ let package = Package(name: "LaTeX-LanguageKit", platforms: [.macOS(.v13), .iOS(
         .package(url: "https://github.com/hakkabon/Grammar.git", .upToNextMinor(from: "0.9.1")),
         .package(url: "https://github.com/hakkabon/Lexer.git", .upToNextMinor(from: "0.12.1")),
         .package(url: "https://github.com/hakkabon/Incremental-Parsing.git", .upToNextMinor(from: "0.33.0")),
-        .package(url: "https://github.com/hakkabon/Language-Tooling.git", .upToNextMinor(from: "0.10.4")),
+        .package(url: "https://github.com/hakkabon/Language-Tooling.git", .upToNextMinor(from: "0.10.5")),
     ], targets: [.target(name: "LaTeXLanguage", dependencies: [
         .product(name: "BibTeXLanguage", package: "BibTeX-LanguageKit"),
         .product(name: "LanguageTooling", package: "Language-Tooling"),

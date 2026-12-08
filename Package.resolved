@@ -1,150 +1,150 @@
 {
-  "originHash": "f06c34391a3a041e72bd5c775f4d0f7a561c236947d87a92c564190d89dce952",
-  "pins": [
+  "originHash" : "5fe56319d9bc0ce0a3322cd47138b641ce2afb08e3171a3800c08a5868ad286e",
+  "pins" : [
     {
-      "identity": "bibtex-languagekit",
-      "kind": "remoteSourceControl",
-      "location": "https://github.com/hakkabon/BibTeX-LanguageKit.git",
-      "state": {
-        "revision": "8c73048bd6d2427d438e97770cda65c7f230af00",
-        "version": "0.1.0"
+      "identity" : "bibtex-languagekit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/hakkabon/BibTeX-LanguageKit.git",
+      "state" : {
+        "revision" : "8c73048bd6d2427d438e97770cda65c7f230af00",
+        "version" : "0.1.0"
       }
     },
     {
-      "identity": "grammar",
-      "kind": "remoteSourceControl",
-      "location": "https://github.com/hakkabon/Grammar.git",
-      "state": {
-        "revision": "f1a463faaa9d7ab23524a1168d20de460a36714d",
-        "version": "0.9.1"
+      "identity" : "grammar",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/hakkabon/Grammar.git",
+      "state" : {
+        "revision" : "f1a463faaa9d7ab23524a1168d20de460a36714d",
+        "version" : "0.9.1"
       }
     },
     {
-      "identity": "grammardiagram",
-      "kind": "remoteSourceControl",
-      "location": "https://github.com/hakkabon/GrammarDiagram.git",
-      "state": {
-        "revision": "3da929c9ee5317f04833d325a9d55850a1f42499",
-        "version": "0.1.1"
+      "identity" : "grammardiagram",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/hakkabon/GrammarDiagram.git",
+      "state" : {
+        "revision" : "3da929c9ee5317f04833d325a9d55850a1f42499",
+        "version" : "0.1.1"
       }
     },
     {
-      "identity": "grammartokenizer",
-      "kind": "remoteSourceControl",
-      "location": "https://github.com/hakkabon/GrammarTokenizer.git",
-      "state": {
-        "revision": "71a0bf3fa9f2bfe3399ba10ffd2b33eb4826c989",
-        "version": "0.1.0"
+      "identity" : "grammartokenizer",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/hakkabon/GrammarTokenizer.git",
+      "state" : {
+        "revision" : "71a0bf3fa9f2bfe3399ba10ffd2b33eb4826c989",
+        "version" : "0.1.0"
       }
     },
     {
-      "identity": "graphviz",
-      "kind": "remoteSourceControl",
-      "location": "https://github.com/SwiftDocOrg/GraphViz",
-      "state": {
-        "revision": "74b6cbd8c5ecea9f64d84c4e1c88d65604dd033f",
-        "version": "0.4.1"
+      "identity" : "graphviz",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/SwiftDocOrg/GraphViz",
+      "state" : {
+        "revision" : "74b6cbd8c5ecea9f64d84c4e1c88d65604dd033f",
+        "version" : "0.4.1"
       }
     },
     {
-      "identity": "incremental-parsing",
-      "kind": "remoteSourceControl",
-      "location": "https://github.com/hakkabon/Incremental-Parsing.git",
-      "state": {
-        "revision": "d4995a0efaa386b7e678118d4ab747aaf089b2d0",
-        "version": "0.33.0"
+      "identity" : "incremental-parsing",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/hakkabon/Incremental-Parsing.git",
+      "state" : {
+        "revision" : "d4995a0efaa386b7e678118d4ab747aaf089b2d0",
+        "version" : "0.33.0"
       }
     },
     {
-      "identity": "language-tooling",
-      "kind": "remoteSourceControl",
-      "location": "https://github.com/hakkabon/Language-Tooling.git",
-      "state": {
-        "revision": "9c923720e3f32ceda605f88d063e86279c19d241",
-        "version": "0.10.4"
+      "identity" : "language-tooling",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/hakkabon/Language-Tooling.git",
+      "state" : {
+        "revision" : "a247f6a9598758be29a54577ae4836d0e5b33792",
+        "version" : "0.10.5"
       }
     },
     {
-      "identity": "lexer",
-      "kind": "remoteSourceControl",
-      "location": "https://github.com/hakkabon/Lexer.git",
-      "state": {
-        "revision": "aec609e7b166c1e894e9f043599dc9f02252ef65",
-        "version": "0.12.2"
+      "identity" : "lexer",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/hakkabon/Lexer.git",
+      "state" : {
+        "revision" : "aec609e7b166c1e894e9f043599dc9f02252ef65",
+        "version" : "0.12.2"
       }
     },
     {
-      "identity": "lexer-fsa",
-      "kind": "remoteSourceControl",
-      "location": "https://github.com/hakkabon/Lexer-FSA.git",
-      "state": {
-        "revision": "777ea30c2f1d5f929e94971c2176b45c2ce8fae5",
-        "version": "0.2.0"
+      "identity" : "lexer-fsa",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/hakkabon/Lexer-FSA.git",
+      "state" : {
+        "revision" : "777ea30c2f1d5f929e94971c2176b45c2ce8fae5",
+        "version" : "0.2.0"
       }
     },
     {
-      "identity": "ll-parsing",
-      "kind": "remoteSourceControl",
-      "location": "https://github.com/hakkabon/LL-Parsing.git",
-      "state": {
-        "revision": "cb877e01ab05aa94679d38b71dff90a3ccf86f19",
-        "version": "0.5.4"
+      "identity" : "ll-parsing",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/hakkabon/LL-Parsing.git",
+      "state" : {
+        "revision" : "cb877e01ab05aa94679d38b71dff90a3ccf86f19",
+        "version" : "0.5.4"
       }
     },
     {
-      "identity": "parser",
-      "kind": "remoteSourceControl",
-      "location": "https://github.com/hakkabon/Parser.git",
-      "state": {
-        "revision": "852eeed7218b8547374da02f1edc29070508bf4d",
-        "version": "0.12.1"
+      "identity" : "parser",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/hakkabon/Parser.git",
+      "state" : {
+        "revision" : "852eeed7218b8547374da02f1edc29070508bf4d",
+        "version" : "0.12.1"
       }
     },
     {
-      "identity": "shellout",
-      "kind": "remoteSourceControl",
-      "location": "https://github.com/JohnSundell/ShellOut.git",
-      "state": {
-        "revision": "e1577acf2b6e90086d01a6d5e2b8efdaae033568",
-        "version": "2.3.0"
+      "identity" : "shellout",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/JohnSundell/ShellOut.git",
+      "state" : {
+        "revision" : "e1577acf2b6e90086d01a6d5e2b8efdaae033568",
+        "version" : "2.3.0"
       }
     },
     {
-      "identity": "swift-algorithms",
-      "kind": "remoteSourceControl",
-      "location": "https://github.com/apple/swift-algorithms",
-      "state": {
-        "revision": "87e50f483c54e6efd60e885f7f5aa946cee68023",
-        "version": "1.2.1"
+      "identity" : "swift-algorithms",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-algorithms",
+      "state" : {
+        "revision" : "87e50f483c54e6efd60e885f7f5aa946cee68023",
+        "version" : "1.2.1"
       }
     },
     {
-      "identity": "swift-argument-parser",
-      "kind": "remoteSourceControl",
-      "location": "https://github.com/apple/swift-argument-parser.git",
-      "state": {
-        "revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
-        "version": "1.8.2"
+      "identity" : "swift-argument-parser",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-argument-parser.git",
+      "state" : {
+        "revision" : "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+        "version" : "1.8.2"
       }
     },
     {
-      "identity": "swift-numerics",
-      "kind": "remoteSourceControl",
-      "location": "https://github.com/apple/swift-numerics.git",
-      "state": {
-        "revision": "0c0290ff6b24942dadb83a929ffaaa1481df04a2",
-        "version": "1.1.1"
+      "identity" : "swift-numerics",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-numerics.git",
+      "state" : {
+        "revision" : "0c0290ff6b24942dadb83a929ffaaa1481df04a2",
+        "version" : "1.1.1"
       }
     },
     {
-      "identity": "terminalcolors",
-      "kind": "remoteSourceControl",
-      "location": "https://github.com/hakkabon/TerminalColors.git",
-      "state": {
-        "revision": "7e2d921425320e72822cbf5b8d17126b73655908",
-        "version": "0.1.0"
+      "identity" : "terminalcolors",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/hakkabon/TerminalColors.git",
+      "state" : {
+        "revision" : "7e2d921425320e72822cbf5b8d17126b73655908",
+        "version" : "0.1.0"
       }
     }
   ],
-  "version": 3
+  "version" : 3
 }
