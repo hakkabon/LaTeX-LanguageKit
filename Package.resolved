@@ -65,15 +65,6 @@
       }
     },
     {
-      "identity" : "lexer",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/hakkabon/Lexer.git",
-      "state" : {
-        "revision" : "aec609e7b166c1e894e9f043599dc9f02252ef65",
-        "version" : "0.12.2"
-      }
-    },
-    {
       "identity" : "lexer-fsa",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/hakkabon/Lexer-FSA.git",

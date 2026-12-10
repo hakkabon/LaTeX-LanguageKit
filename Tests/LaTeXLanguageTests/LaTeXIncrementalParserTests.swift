@@ -73,6 +73,18 @@ import Testing
         #expect(signature(syntax) == expected)
     }
 
+    @Test func clearingALargeSourceReleasesTheOutputSlab() throws {
+        var parser = try LaTeXParser()
+        let source = String(repeating: "line \\emph{text}\n", count: 2000)
+        #expect(parser.parse(source).nodes.count > 1000)
+        let empty = parser.parse("", edit: 0..<source.utf16.count, replacementLength: 0)
+        #expect(empty.nodes.isEmpty)
+        #expect(empty.repairs.isEmpty)
+        // A small allocator bucket is fine; retaining thousands of old output
+        // slots after clearing a document would defeat this allocation change.
+        #expect(empty.nodes.capacity < 128)
+    }
+
     @Test func aParserCanBeReusedForUnrelatedText() throws {
         var parser = try LaTeXParser()
         _ = parser.parse("\\textbf{a\n$x^2$\n")

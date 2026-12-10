@@ -106,7 +106,14 @@ public struct LaTeXParser: Sendable {
         let restart = checkpoints.last?.tokens ?? 0
         var tree = LaTeXSyntax()
         let checkpointsBeforeParse = checkpoints.last?.nodes ?? 0
-        tree.nodes = Array(previous.nodes.prefix(checkpointsBeforeParse))
+        // Copy the retained prefix into its final slab. Array(prefix) reserves
+        // only the prefix, so appending the reparsed tail can copy it again.
+        // Small edits get 12.5% slack instead of a second near-whole-tree growth.
+        // Estimate from the current suffix, not the previous whole document:
+        // replacing a large source with a short one must release its capacity.
+        let nodeCapacity = checkpointsBeforeParse + (tokens.count - restart)
+        tree.nodes.reserveCapacity(max(16, nodeCapacity + nodeCapacity / 8))
+        tree.nodes.append(contentsOf: previous.nodes.prefix(checkpointsBeforeParse))
         tree.missing = Array(previous.missing.prefix(checkpoints.last?.missing ?? 0))
         // A balanced group can cross a line. An unmatched opening brace
         // synchronizes at the newline so the following prose stays editable.

@@ -11,7 +11,7 @@ let package = Package(name: "LaTeX-LanguageKit", platforms: [.macOS(.v13), .iOS(
         .package(url: "https://github.com/hakkabon/LL-Parsing.git", .upToNextMinor(from: "0.5.4")),
         .package(url: "https://github.com/hakkabon/Parser.git", .upToNextMinor(from: "0.12.1")),
         .package(url: "https://github.com/hakkabon/Grammar.git", .upToNextMinor(from: "0.9.1")),
-        .package(url: "https://github.com/hakkabon/Lexer.git", .upToNextMinor(from: "0.12.1")),
+        .package(url: "https://github.com/hakkabon/Lexer.git", .upToNextMinor(from: "0.12.3")),
         .package(url: "https://github.com/hakkabon/Incremental-Parsing.git", .upToNextMinor(from: "0.33.0")),
         .package(url: "https://github.com/hakkabon/Language-Tooling.git", .upToNextMinor(from: "0.10.7")),
     ], targets: [.target(name: "LaTeXLanguage", dependencies: [
