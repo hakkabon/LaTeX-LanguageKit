@@ -186,3 +186,27 @@ Queued queries can be skipped; active tasks are cancelled cooperatively and
 return one -32800 response. Unknown/completed IDs are ignored. Synchronous parsing
 and project analysis are not forcibly preempted: the scheduler waits for them to
 unwind before processing another edit. No text-sync notification is cancelled.
+
+## Dependency-aware update mode
+
+The default rechecks closed dependencies during project refreshes, keeping
+clients without a complete watcher feed correct. To enable selective disk reads
+and skip unrelated roots, initialize with:
+
+```json
+{"initializationOptions":{"rootDocument":"file:///book/main.tex","fileChangeNotifications":true}}
+```
+
+Enable this only when the host delivers a complete
+`workspace/didChangeWatchedFiles` feed for the project, including missing-file
+creation, deletion and literal include aliases. The option does not register a
+watcher on the client's behalf. Open-buffer changes are detected separately;
+closing an overlay restores disk contents. Explicit definition/reference/rename
+refreshes retain a conservative rescan fallback. A failed or cancelled refresh
+forces a rescan before reuse, preserving invalidations from the failed batch.
+
+Unchanged diagnostic payloads are suppressed. Open-document version changes and
+files leaving the closure still publish their updated/cleared state. Clients
+retain the last diagnostic publication, as required for pushed diagnostics.
+`lastProjectUpdates` exposes work sets for analyzed roots without adding a wire
+method or a debug pane. See the [62-file work campaign](ProjectUpdates.md).

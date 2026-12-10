@@ -23,6 +23,7 @@ def run(executable):
         process = subprocess.Popen([executable, "--stdio"], stdin=subprocess.PIPE,
                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, bufsize=0)
         counter = 0
+        latest_diagnostics = {}
 
         def receive():
             def read(count):
@@ -41,7 +42,10 @@ def run(executable):
                 header += read(1)
                 assert len(header) <= 8192, "Unframed output on stdout"
             length = int(header.decode("ascii").split(":", 1)[1].strip())
-            return json.loads(read(length))
+            message = json.loads(read(length))
+            if message.get("method") == "textDocument/publishDiagnostics":
+                latest_diagnostics[message["params"]["uri"]] = message["params"]["diagnostics"]
+            return message
 
         def request(method, params=None, fragmented=False):
             nonlocal counter
@@ -71,8 +75,8 @@ def run(executable):
             matches = [event["params"]["diagnostics"] for event in events
                        if event.get("method") == "textDocument/publishDiagnostics"
                        and event["params"]["uri"] == uri]
-            assert matches, f"No diagnostics publication for {uri}"
-            return matches[-1]
+            assert matches or uri in latest_diagnostics, f"No diagnostics state for {uri}"
+            return matches[-1] if matches else latest_diagnostics[uri]
 
         try:
             initialized, _ = request("initialize", {"capabilities": {"workspace": {"workspaceEdit": {"documentChanges": True}}, "textDocument": {"codeAction": {"codeActionLiteralSupport": {"codeActionKind": {"valueSet": ["quickfix"]}}}}}}, fragmented=True)

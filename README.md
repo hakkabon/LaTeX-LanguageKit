@@ -23,8 +23,9 @@ Run `swift test` to exercise recovery, checkpoint reuse, incremental equivalence
 Retain a `LaTeXProjectSession` and call `analyze(root:source:overlays:load:)`
 with the root's current text, canonical file URLs for unsaved buffers, and a
 host file loader. The returned analysis contains diagnostics by file and
-definition locations from the same set of sources. Each update reloads include
-contents and reuses command facts for unchanged documents. Hosts should check
+definition locations from the same set of sources. By default each update reloads closed include contents. A complete `changedFiles`
+batch enables selective disk reads, while unchanged facts and indexed bindings
+are retained. See [dependency-aware updates and the work campaign](Docs/ProjectUpdates.md). Hosts should check
 that source revisions are still current before publishing a result.
 
 The project follows literal braced `\input` and `\include` arguments.

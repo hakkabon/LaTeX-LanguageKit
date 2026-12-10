@@ -14,6 +14,7 @@ public actor LaTeXLanguageServer {
     private enum State { case new, running, shutdown }
     private var quickFixesEnabled = false
     private var renameEnabled = false
+    private var trustsFileChangeNotifications = false
     private var state = State.new
     public private(set) var terminationStatus: Int32?
     private struct Document {
@@ -33,6 +34,13 @@ public actor LaTeXLanguageServer {
     private var syntax: [URL: SyntaxCache] = [:]
     private var contexts: [(URL, LaTeXProjectSession.Analysis)] = []
     private var published: [URL: String] = [:]
+    private var publishedPayloads: [URL: Data] = [:]
+    private var rootsNeedingRescan: Set<URL> = []
+    private var rootAnalyses: [URL: LaTeXProjectSession.Analysis] = [:]
+    private var previousOverlays: [URL: String] = [:]
+    /// Actual work from roots analyzed by the last refresh; skipped roots have
+    /// no entry. This is host evidence, not an extra debugging wire endpoint.
+    public private(set) var lastProjectUpdates: [URL: LaTeXProjectSession.UpdateMetrics] = [:]
     private var clientURIs: [URL: String] = [:]
     private var rootDocument: URL?
     public init() {}
@@ -62,6 +70,10 @@ public actor LaTeXLanguageServer {
                 let params = try object(message["params"])
                 if let options = params["initializationOptions"] as? [String: Any], let root = options["rootDocument"] {
                     rootDocument = try fileURL(root)
+                }
+                if let options = params["initializationOptions"] as? [String: Any], let raw = options["fileChangeNotifications"] {
+                    guard let flag = raw as? NSNumber, CFGetTypeID(flag) == CFBooleanGetTypeID() else { throw Invalid.params }
+                    trustsFileChangeNotifications = flag.boolValue
                 }
                 let client = params["capabilities"] as? [String: Any] ?? [:]
                 quickFixesEnabled = LSPCodeActions.supportsQuickFixes(client)
@@ -103,7 +115,7 @@ public actor LaTeXLanguageServer {
                       let text = item["text"] as? String, let version = integer(item["version"]) else { throw Invalid.params }
                 clientURIs[url] = uri
                 documents[url] = .init(uri: uri, language: language, version: version, text: text)
-                return encode(await refresh())
+                return encode(await refresh(changedFiles: []))
             case "textDocument/didChange":
                 let item = try object(params["textDocument"])
                 let url = try fileURL(item["uri"])
@@ -126,13 +138,23 @@ public actor LaTeXLanguageServer {
                 document.text = text
                 document.version = version
                 documents[url] = document
-                return encode(await refresh())
+                return encode(await refresh(changedFiles: []))
             case "textDocument/didClose":
                 let url = try fileURL(object(params["textDocument"])["uri"])
                 documents.removeValue(forKey: url)
-                return encode(await refresh())
-            case "textDocument/didSave", "workspace/didChangeWatchedFiles":
-                return encode(await refresh())
+                return encode(await refresh(changedFiles: []))
+            case "textDocument/didSave":
+                let url = try fileURL(object(params["textDocument"])["uri"])
+                return encode(await refresh(changedFiles: [url]))
+            case "workspace/didChangeWatchedFiles":
+                guard let changes = params["changes"] as? [[String: Any]] else { throw Invalid.params }
+                var changed: Set<URL> = []
+                for change in changes {
+                    guard let type = integer(change["type"]), (1...3).contains(type) else { throw Invalid.params }
+                    changed.insert(try fileURL(change["uri"], resolveSymlinks: false))
+                    changed.insert(try fileURL(change["uri"]))
+                }
+                return encode(await refresh(changedFiles: changed))
             case "textDocument/completion", "textDocument/hover", "textDocument/semanticTokens/full":
                 guard let id else { return [] }
                 let url = try fileURL(object(params["textDocument"])["uri"])
@@ -278,31 +300,63 @@ public actor LaTeXLanguageServer {
         return analyses
     }
 
-    private func refresh() async -> [[String: Any]] {
+    private func refresh(changedFiles proposedChanges: Set<URL>? = nil) async -> [[String: Any]] {
+        // Client capabilities alone do not promise a complete file watcher.
+        // Without explicit host opt-in, editing retains conservative disk reads.
+        let changedFiles = trustsFileChangeNotifications ? proposedChanges : nil
         let overlays = documents.mapValues(\.text)
+        let overlayChanges = Set(overlays.keys).union(previousOverlays.keys).filter {
+            guard let a = overlays[$0], let b = previousOverlays[$0] else { return true }
+            return !a.utf8.elementsEqual(b.utf8)
+        }
+        let touched = Set(overlayChanges).union(changedFiles ?? [])
+        var attemptedRoots: Set<URL> = []
+        var nextAnalyses: [URL: LaTeXProjectSession.Analysis] = [:]
+        var work: [URL: LaTeXProjectSession.UpdateMetrics] = [:]
         var roots = documents.filter { isTeX($0.key) }.map(\.key)
         if let rootDocument, !roots.contains(rootDocument) { roots.append(rootDocument) }
         var candidates: [(URL, LaTeXProjectSession.Analysis)] = []
         var issues: [URL: [LanguageProviderDiagnostic]] = [:]
         var sources = overlays
         for root in roots.sorted(by: { $0.path < $1.path }) {
+            if changedFiles != nil, !rootsNeedingRescan.contains(root), let cached = rootAnalyses[root], cached.trackedFiles.isDisjoint(with: touched) {
+                candidates.append((root, cached))
+                nextAnalyses[root] = cached
+                continue
+            }
+            attemptedRoots.insert(root)
             let session = sessions[root] ?? LaTeXProjectSession()
             sessions[root] = session
             do {
-                guard let source = try overlays[root] ?? Self.load(root) else {
+                let reusableRoot = changedFiles != nil && !rootsNeedingRescan.contains(root) && !touched.contains(root) ? rootAnalyses[root]?.sources[root] : nil
+                guard let source = try overlays[root] ?? reusableRoot ?? Self.load(root) else {
                     sources[root] = ""
                     issues[root] = [.init(severity: .warning, message: "Cannot read configured root document",
                                           range: .init(location: 0, length: 0))]
                     continue
                 }
                 sources[root] = source
-                let result = try await session.analyze(root: root, source: source, overlays: overlays, load: Self.load)
+                let result = try await session.analyze(root: root, source: source, overlays: overlays, changedFiles: rootAnalyses[root] == nil || rootsNeedingRescan.contains(root) ? nil : changedFiles, load: Self.load)
                 candidates.append((root, result))
+                nextAnalyses[root] = result
+                work[root] = result.updateMetrics
             } catch {
+                // A failed batch was observed but not committed by the kit.
+                // Its dirtiness must survive the next, different file event.
+                rootsNeedingRescan.insert(root)
                 issues[root, default: []].append(.init(severity: .error, message: "Cannot analyze LaTeX project: \(error)",
                                                       range: .init(location: 0, length: 0)))
             }
         }
+        guard !Task.isCancelled else {
+            rootsNeedingRescan.formUnion(attemptedRoots)
+            return []
+        }
+        rootsNeedingRescan.subtract(nextAnalyses.keys)
+        rootsNeedingRescan.formIntersection(roots)
+        rootAnalyses = nextAnalyses
+        previousOverlays = overlays
+        lastProjectUpdates = work
         // A chapter opened alongside its root uses the root's bindings. An
         // explicit root wins; otherwise prefer the largest containing closure.
         candidates.sort {
@@ -333,6 +387,7 @@ public actor LaTeXLanguageServer {
         }
         let current = Set(sources.keys)
         var output: [[String: Any]] = []
+        var payloads: [URL: Data] = [:]
         for url in current.union(published.keys).sorted(by: { $0.path < $1.path }) {
             if let previous = published[url], previous != uri(url) {
                 output.append(["jsonrpc": "2.0", "method": "textDocument/publishDiagnostics",
@@ -344,8 +399,15 @@ public actor LaTeXLanguageServer {
             }
             var params: [String: Any] = ["uri": uri(url), "diagnostics": diagnostics]
             if let document = documents[url] { params["version"] = document.version }
-            output.append(["jsonrpc": "2.0", "method": "textDocument/publishDiagnostics", "params": params])
+            // Version changes still publish, even if the messages are equal.
+            // Unchanged closed-file diagnostics need no repeated notification.
+            let payload = try? JSONSerialization.data(withJSONObject: params, options: [.sortedKeys])
+            if !current.contains(url) || publishedPayloads[url] != payload {
+                output.append(["jsonrpc": "2.0", "method": "textDocument/publishDiagnostics", "params": params])
+            }
+            if current.contains(url) { payloads[url] = payload }
         }
+        publishedPayloads = payloads
         published = Dictionary(uniqueKeysWithValues: current.map { ($0, uri($0)) })
         clientURIs = clientURIs.filter { current.contains($0.key) }
         syntax = syntax.filter { current.contains($0.key) }
@@ -407,10 +469,10 @@ public actor LaTeXLanguageServer {
         return value.intValue
     }
     private func validID(_ value: Any) -> Bool { value is String || value is NSNull || integer(value) != nil }
-    private func fileURL(_ value: Any?) throws -> URL {
+    private func fileURL(_ value: Any?, resolveSymlinks: Bool = true) throws -> URL {
         guard let value = value as? String, let url = URL(string: value), url.isFileURL,
               url.host == nil || url.host == "" || url.host == "localhost", url.path.hasPrefix("/") else { throw Invalid.params }
-        return url.standardizedFileURL.resolvingSymlinksInPath()
+        return resolveSymlinks ? url.standardizedFileURL.resolvingSymlinksInPath() : url.standardizedFileURL
     }
     private func position(_ value: Any?, text: String) throws -> Int {
         let item = try object(value)
