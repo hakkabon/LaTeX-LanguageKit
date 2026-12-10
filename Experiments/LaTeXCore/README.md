@@ -1,5 +1,12 @@
 # LaTeX grammar recovery experiment
 
+> Historical campaign. See the [current adoption decision](AdoptionDecision.md).
+> Older metadata labels the reference as 0.2.0/`ead59d6`, but the executable
+> compiles the checkout’s reference source; source hashes identify the measured
+> implementation. The new adoption runner records that distinction explicitly.
+> Use the original checkout to reproduce these archived counts and timings;
+> the current corpus and adoption runner include additional cases.
+
 This document preserves the original LL recovery baseline. The subsequent
 [recovery-boundary increment](RecoveryBoundaries.md) improves synchronization
 and paragraph preservation. The next [environment-name increment](EnvironmentNames.md)

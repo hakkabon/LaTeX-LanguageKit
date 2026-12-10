@@ -5,19 +5,22 @@
       {
         "text": "\\textbf{a {b} c}\nTAIL",
         "shouldAccept": true,
-        "expectedInsertions": []
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
       },
       {
         "text": "\\textbf{a {b} c\nTAIL",
         "shouldAccept": false,
         "expectedInsertions": [
           "}"
-        ]
+        ],
+        "expectedFollowingScopes": []
       },
       {
         "text": "\\textbf{a {b} c}\nTAIL",
         "shouldAccept": true,
-        "expectedInsertions": []
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
       }
     ]
   },
@@ -27,19 +30,22 @@
       {
         "text": "\\frac{a}{b}\nTAIL",
         "shouldAccept": true,
-        "expectedInsertions": []
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
       },
       {
         "text": "\\frac{a}{b\nTAIL",
         "shouldAccept": false,
         "expectedInsertions": [
           "}"
-        ]
+        ],
+        "expectedFollowingScopes": []
       },
       {
         "text": "\\frac{a}{b}\nTAIL",
         "shouldAccept": true,
-        "expectedInsertions": []
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
       }
     ]
   },
@@ -49,19 +55,22 @@
       {
         "text": "Intro $a+b$\nTAIL",
         "shouldAccept": true,
-        "expectedInsertions": []
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
       },
       {
         "text": "Intro $a+b\nTAIL",
         "shouldAccept": false,
         "expectedInsertions": [
           "$"
-        ]
+        ],
+        "expectedFollowingScopes": []
       },
       {
         "text": "Intro $a+b$\nTAIL",
         "shouldAccept": true,
-        "expectedInsertions": []
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
       }
     ]
   },
@@ -71,19 +80,22 @@
       {
         "text": "\\(x+1\\)\nTAIL",
         "shouldAccept": true,
-        "expectedInsertions": []
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
       },
       {
         "text": "\\(x+1\nTAIL",
         "shouldAccept": false,
         "expectedInsertions": [
           "\\)"
-        ]
+        ],
+        "expectedFollowingScopes": []
       },
       {
         "text": "\\(x+1\\)\nTAIL",
         "shouldAccept": true,
-        "expectedInsertions": []
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
       }
     ]
   },
@@ -137,19 +149,22 @@
       {
         "text": "\\begin{align}x\\end{align}\nTAIL",
         "shouldAccept": true,
-        "expectedInsertions": []
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
       },
       {
         "text": "\\begin{align}x\\end{other}\nTAIL",
         "shouldAccept": false,
         "expectedInsertions": [
           "\\end{align}"
-        ]
+        ],
+        "expectedFollowingScopes": []
       },
       {
         "text": "\\begin{align}x\\end{align}\nTAIL",
         "shouldAccept": true,
-        "expectedInsertions": []
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
       }
     ]
   },
@@ -159,19 +174,22 @@
       {
         "text": "\\begin{align}x\\end{align}\nTAIL",
         "shouldAccept": true,
-        "expectedInsertions": []
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
       },
       {
         "text": "\\begin{align}x\\end{align\nTAIL",
         "shouldAccept": false,
         "expectedInsertions": [
           "}"
-        ]
+        ],
+        "expectedFollowingScopes": []
       },
       {
         "text": "\\begin{align}x\\end{align}\nTAIL",
         "shouldAccept": true,
-        "expectedInsertions": []
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
       }
     ]
   },
@@ -181,17 +199,20 @@
       {
         "text": "Text\nTAIL",
         "shouldAccept": true,
-        "expectedInsertions": []
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
       },
       {
         "text": "Text }\nTAIL",
         "shouldAccept": false,
-        "expectedInsertions": []
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
       },
       {
         "text": "Text\nTAIL",
         "shouldAccept": true,
-        "expectedInsertions": []
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
       }
     ]
   },
@@ -201,19 +222,22 @@
       {
         "text": "Text \\{literal\\} % { ignored\nTAIL",
         "shouldAccept": true,
-        "expectedInsertions": []
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
       },
       {
         "text": "Text {literal % { ignored\nTAIL",
         "shouldAccept": false,
         "expectedInsertions": [
           "}"
-        ]
+        ],
+        "expectedFollowingScopes": []
       },
       {
         "text": "Text \\{literal\\} % { ignored\nTAIL",
         "shouldAccept": true,
-        "expectedInsertions": []
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
       }
     ]
   },
@@ -223,19 +247,22 @@
       {
         "text": "😀 \\emph{café}\r\nTAIL",
         "shouldAccept": true,
-        "expectedInsertions": []
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
       },
       {
         "text": "😀 \\emph{café\r\nTAIL",
         "shouldAccept": false,
         "expectedInsertions": [
           "}"
-        ]
+        ],
+        "expectedFollowingScopes": []
       },
       {
         "text": "😀 \\emph{café}\r\nTAIL",
         "shouldAccept": true,
-        "expectedInsertions": []
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
       }
     ]
   },
@@ -289,19 +316,191 @@
       {
         "text": "\\url{https://example.org/a%20?q=$x潮}\r\nTAIL",
         "shouldAccept": true,
-        "expectedInsertions": []
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
       },
       {
         "text": "\\url{https://example.org/a%20?q=$x潮\r\nTAIL",
         "shouldAccept": false,
         "expectedInsertions": [
           "}"
-        ]
+        ],
+        "expectedFollowingScopes": []
       },
       {
         "text": "\\url{https://example.org/a%20?q=$x潮}\r\nTAIL",
         "shouldAccept": true,
-        "expectedInsertions": []
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
+      }
+    ]
+  },
+  {
+    "id": "display-dollar-paragraph",
+    "samples": [
+      {
+        "text": "$$x\n+y$$\n\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
+      },
+      {
+        "text": "$$x\n+y\n\nTAIL",
+        "shouldAccept": false,
+        "expectedInsertions": [
+          "$$"
+        ],
+        "expectedFollowingScopes": []
+      },
+      {
+        "text": "$$x\n+y$$\n\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
+      }
+    ]
+  },
+  {
+    "id": "display-bracket-paragraph",
+    "samples": [
+      {
+        "text": "\\[x\n+y\\]\n\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
+      },
+      {
+        "text": "\\[x\n+y\n\nTAIL",
+        "shouldAccept": false,
+        "expectedInsertions": [
+          "\\]"
+        ],
+        "expectedFollowingScopes": []
+      },
+      {
+        "text": "\\[x\n+y\\]\n\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
+      }
+    ]
+  },
+  {
+    "id": "math-environment-paragraph",
+    "samples": [
+      {
+        "text": "\\begin{align}\nx\n\\end{align}\n\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
+      },
+      {
+        "text": "\\begin{align}\nx\n\nTAIL",
+        "shouldAccept": false,
+        "expectedInsertions": [
+          "\\end{align}"
+        ],
+        "expectedFollowingScopes": []
+      },
+      {
+        "text": "\\begin{align}\nx\n\\end{align}\n\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
+      }
+    ]
+  },
+  {
+    "id": "inline-verbatim",
+    "samples": [
+      {
+        "text": "\\verb|{ $ %|\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
+      },
+      {
+        "text": "\\verb|{ $ %|\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
+      },
+      {
+        "text": "\\verb|{ $ %|\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
+      }
+    ]
+  },
+  {
+    "id": "command-prefix",
+    "samples": [
+      {
+        "text": "\\textbfish{x} \\beginning{y} \\fraction{z}\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
+      },
+      {
+        "text": "\\textbfish{x} \\beginning{y} \\fraction{z}\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
+      },
+      {
+        "text": "\\textbfish{x} \\beginning{y} \\fraction{z}\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
+      }
+    ]
+  },
+  {
+    "id": "starred-section",
+    "samples": [
+      {
+        "text": "\\section*{Title}\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
+      },
+      {
+        "text": "\\section*{Title}\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
+      },
+      {
+        "text": "\\section*{Title}\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
+      }
+    ]
+  },
+  {
+    "id": "display-crlf-paragraph",
+    "samples": [
+      {
+        "text": "$$x\r\n+y$$\r\n\r\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
+      },
+      {
+        "text": "$$x\r\n+y\r\n\r\nTAIL",
+        "shouldAccept": false,
+        "expectedInsertions": [
+          "$$"
+        ],
+        "expectedFollowingScopes": []
+      },
+      {
+        "text": "$$x\r\n+y$$\r\n\r\nTAIL",
+        "shouldAccept": true,
+        "expectedInsertions": [],
+        "expectedFollowingScopes": []
       }
     ]
   }

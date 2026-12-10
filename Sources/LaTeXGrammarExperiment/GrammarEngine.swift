@@ -20,17 +20,17 @@ struct GrammarEngine {
         // so ordinary group-closer indexing cannot steal their braces. A line
         // break ends an unfinished URL so recovery can preserve later prose.
         .init(scope: .init(name: "url"), opening: .string(string: "URL_BODY"), closing: .string(string: "URL_CLOSE"),
-              synchronization: [.string(string: "BREAK"), .meta(.eof)]),
+              synchronization: [.string(string: "BREAK"), .string(string: "PARAGRAPH"), .meta(.eof)]),
         .init(scope: .init(name: "group"), opening: .string(string: "OPEN"), closing: .string(string: "CLOSE"),
-              synchronization: [.string(string: "BREAK"), .meta(.eof)], discardUnmatchedClosing: true),
+              synchronization: [.string(string: "BREAK"), .string(string: "PARAGRAPH"), .meta(.eof)], discardUnmatchedClosing: true),
         .init(scope: .init(name: "inlineDollar"), opening: .string(string: "MATH"), closing: .string(string: "MATH"),
-              synchronization: [.string(string: "BREAK"), .meta(.eof)]),
+              synchronization: [.string(string: "BREAK"), .string(string: "PARAGRAPH"), .meta(.eof)]),
         .init(scope: .init(name: "inlineParen"), opening: .string(string: "PAREN_OPEN"), closing: .string(string: "PAREN_CLOSE"),
-              synchronization: [.string(string: "BREAK"), .meta(.eof)], discardUnmatchedClosing: true),
+              synchronization: [.string(string: "BREAK"), .string(string: "PARAGRAPH"), .meta(.eof)], discardUnmatchedClosing: true),
         .init(scope: .init(name: "displayDollar"), opening: .string(string: "DISPLAY"), closing: .string(string: "DISPLAY"),
-              synchronization: [.meta(.eof)]),
+              synchronization: [.string(string: "PARAGRAPH"), .meta(.eof)]),
         .init(scope: .init(name: "displayBracket"), opening: .string(string: "BRACKET_OPEN"), closing: .string(string: "BRACKET_CLOSE"),
-              synchronization: [.meta(.eof)], discardUnmatchedClosing: true),
+              synchronization: [.string(string: "PARAGRAPH"), .meta(.eof)], discardUnmatchedClosing: true),
     ]
     private var parserSession = LLParseSession()
     private let reusesParserState: Bool
@@ -74,7 +74,7 @@ struct GrammarEngine {
         let result = LLParseResult(status: syntax.status == .accepted && !names.isEmpty ? .recovered : syntax.status,
             tree: syntax.tree, diagnostics: syntax.diagnostics + diagnostics, recoveryEdits: syntax.recoveryEdits)
         return Output(source: source, tokens: lexed.output.tokens, result: result, environmentMismatches: names,
-                      lexicalDiagnostics: lexed.output.diagnostics, metrics: lexed.metrics,
+                      lexicalDiagnostics: lexed.output.diagnostics, lexicalElements: lexed.output.elements, metrics: lexed.metrics,
                       parserMetrics: reusesParserState ? parserSession.metrics : .init())
     }
 
@@ -86,6 +86,7 @@ struct GrammarEngine {
         /// LL terminal insertions. Experiment export projects them separately.
         let environmentMismatches: [LaTeXEnvironmentNameMismatch]
         let lexicalDiagnostics: [GrammarLexicalDiagnostic]
+        let lexicalElements: [GrammarLexicalElement]
         let metrics: RestartAndConvergeMetrics
         let parserMetrics: LLParserReuseMetrics
 
@@ -109,6 +110,29 @@ struct GrammarEngine {
                 }
             }
             return (parts, retainsTail)
+        }
+
+        /// Track only semantic scopes rather than copying every right-recursive
+        /// ancestor path. A retained TAIL leaf can still be swallowed by math.
+        var followingParagraphScopes: [String] {
+            guard let tree = result.tree else { return [] }
+            enum Event { case enter(ParseTree), leave }
+            let scoped: Set<String> = ["group", "inlineDollar", "inlineParen", "displayDollar", "displayBracket", "environment", "verbatim", "verbatimStar", "url"]
+            var pending: [Event] = [.enter(tree)]
+            var active: [String] = []
+            var found: Set<String> = []
+            while let event = pending.popLast() {
+                switch event {
+                case .leave: active.removeLast()
+                case .enter(.node(let name, let children)):
+                    if scoped.contains(name.name) { active.append(name.name); pending.append(.leave) }
+                    pending.append(contentsOf: children.reversed().map(Event.enter))
+                case .enter(.leaf(let range)):
+                    if source[range].contains("TAIL") { found.formUnion(active) }
+                case .enter(.empty): break
+                }
+            }
+            return found.sorted()
         }
 
         var retainsFollowingParagraph: Bool { treeFacts.retainsTail }

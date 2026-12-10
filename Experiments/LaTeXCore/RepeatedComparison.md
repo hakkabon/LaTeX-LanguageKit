@@ -1,5 +1,12 @@
 # Repeated LaTeX comparison campaign
 
+> Historical campaign. See the [current adoption decision](AdoptionDecision.md).
+> Older metadata labels the reference as 0.2.0/`ead59d6`, but the executable
+> compiles the checkout’s reference source; source hashes identify the measured
+> implementation. The new adoption runner records that distinction explicitly.
+> Use the original checkout to reproduce these archived counts and timings;
+> the current corpus and adoption runner include additional cases.
+
 This increment repeats the step-4 corpus against the published LL-Parsing 0.5.4
 release. It does not change the grammar, parser policy, corpus or production
 editor engine. Earlier observation files are preserved.

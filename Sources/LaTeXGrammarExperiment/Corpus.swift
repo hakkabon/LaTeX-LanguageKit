@@ -5,6 +5,7 @@ struct Sample: Codable {
     let text: String
     let shouldAccept: Bool
     let expectedInsertions: [String]
+    var expectedFollowingScopes: [String]? = nil
 }
 
 struct Scenario: Codable {
@@ -43,14 +44,15 @@ struct Scenario: Codable {
 
 /// Edit inference runs outside the measured update boundary. Character
 /// boundaries avoid splitting UTF-16 surrogate pairs and composed characters.
+/// Compare their bytes: Character equality alone folds distinct source spellings.
 func edit(from old: String, to new: String, revision: UInt64) -> IncrementalLexerEdit {
     let before = Array(old)
     let after = Array(new)
     var prefix = 0
-    while prefix < min(before.count, after.count), before[prefix] == after[prefix] { prefix += 1 }
+    while prefix < min(before.count, after.count), String(before[prefix]).utf8.elementsEqual(String(after[prefix]).utf8) { prefix += 1 }
     var suffix = 0
     while suffix < min(before.count, after.count) - prefix,
-          before[before.count - suffix - 1] == after[after.count - suffix - 1] { suffix += 1 }
+          String(before[before.count - suffix - 1]).utf8.elementsEqual(String(after[after.count - suffix - 1]).utf8) { suffix += 1 }
     let start = String(before.prefix(prefix)).utf16.count
     let oldEnd = old.utf16.count - String(before.suffix(suffix)).utf16.count
     let newEnd = new.utf16.count - String(after.suffix(suffix)).utf16.count

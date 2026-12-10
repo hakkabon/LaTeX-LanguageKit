@@ -19,7 +19,7 @@ struct GrammarExperimentTests {
         #expect(try LanguageExperimentBundle.decode(json: bundle.json()) == bundle)
         #expect(bundle.runs.count == scenarios.reduce(0) { $0 + $1.samples.count } * 2)
         #expect(rows.count == bundle.runs.count)
-        #expect(bundle.metadata["referenceCommit"] == "ead59d6")
+        #expect(bundle.metadata["reference"] == "Compiled LaTeXLanguage.LaTeXParser source")
         #expect(bundle.runs.filter { $0.execution.effective.id == "ll" }.allSatisfy {
             Set($0.reuse.measurements.map(\.dimension)) == Set([.tokens, .parserStates])
         })

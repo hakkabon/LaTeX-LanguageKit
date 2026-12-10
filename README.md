@@ -44,12 +44,28 @@ swift run -c release latex-grammar-experiment /tmp/latex-grammar-trial
 ```
 
 It compiles a compact LaTeX grammar through Grammar and LL-Parsing, compares
-recovery with the reference parser from 0.2.0 at `ead59d6`, and exports a
+recovery with the `LaTeXLanguage.LaTeXParser` compiled from this checkout, and exports a
 validated `LanguageExperimentBundle` plus quality observations. The LL
 dependency belongs to the experiment executable.
 
-See [the experiment report](Experiments/LaTeXCore/README.md) for the corpus,
-measurements and adoption findings.
+The production parser remains `LaTeXParser`. See the current
+[adoption decision](Experiments/LaTeXCore/AdoptionDecision.md) for the measured
+release decision and remaining gates. Earlier [experiment reports](Experiments/LaTeXCore/README.md)
+are historical evidence, not the current adoption verdict.
+
+To repeat the adoption campaign, use a new output directory:
+
+```sh
+python3 Scripts/latex-adoption.py --output /tmp/latex-adoption-new
+python3 Scripts/test_latex_adoption.py
+```
+
+The runner builds the optimized executable, verifies repeated quality/work
+results and independent fresh parses, and records source and dependency hashes.
+A valid report exits successfully even when its decision is `retain-reference`.
+Add `--window-log /path/to/window.log` to include the production editor benchmark
+described in the adoption report. Parser timings alone cannot qualify a new
+engine for the editor.
 
 ## Bibliographies and citations
 

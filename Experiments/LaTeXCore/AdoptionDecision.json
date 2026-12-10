@@ -1,0 +1,840 @@
+{
+  "decision": "retain-reference",
+  "checks": {
+    "validRecognition": {
+      "passed": true,
+      "failures": []
+    },
+    "repairAcceptance": {
+      "passed": true,
+      "failures": []
+    },
+    "continuationRetained": {
+      "passed": true,
+      "failures": []
+    },
+    "continuationScope": {
+      "passed": false,
+      "failures": [
+        {
+          "scenario": "math-environment-paragraph",
+          "expected": [],
+          "actual": [
+            "environment"
+          ]
+        }
+      ]
+    },
+    "candidateParserBudget": {
+      "passed": false,
+      "fixtures": [
+        {
+          "scenario": "reuse-64KiB-10percent",
+          "limitMilliseconds": 16,
+          "worstRepeatP95Milliseconds": 28.121618,
+          "passed": false
+        },
+        {
+          "scenario": "reuse-64KiB-90percent",
+          "limitMilliseconds": 16,
+          "worstRepeatP95Milliseconds": 30.26224,
+          "passed": false
+        },
+        {
+          "scenario": "reuse-256KiB-10percent",
+          "limitMilliseconds": 32,
+          "worstRepeatP95Milliseconds": 16.858165,
+          "passed": true
+        },
+        {
+          "scenario": "reuse-256KiB-90percent",
+          "limitMilliseconds": 32,
+          "worstRepeatP95Milliseconds": 123.773672,
+          "passed": false
+        },
+        {
+          "scenario": "scale-64KiB-10percent",
+          "limitMilliseconds": 50,
+          "worstRepeatP95Milliseconds": 246.338906,
+          "passed": false
+        },
+        {
+          "scenario": "scale-64KiB-90percent",
+          "limitMilliseconds": 50,
+          "worstRepeatP95Milliseconds": 62.239327,
+          "passed": false
+        },
+        {
+          "scenario": "scale-256KiB-10percent",
+          "limitMilliseconds": 100,
+          "worstRepeatP95Milliseconds": 349.010441,
+          "passed": false
+        },
+        {
+          "scenario": "scale-256KiB-90percent",
+          "limitMilliseconds": 100,
+          "worstRepeatP95Milliseconds": 481.259166,
+          "passed": false
+        }
+      ]
+    },
+    "rendererAndServicesParity": {
+      "passed": false,
+      "reason": "No production LaTeXSyntax projection/consumer parity evidence"
+    },
+    "candidateWindowBudget": {
+      "passed": false,
+      "reason": "No integrated LL editor-window measurement"
+    }
+  },
+  "referenceWindow": [
+    {
+      "position": 10,
+      "stage": "source",
+      "limitMilliseconds": 50,
+      "p95Milliseconds": 42.7,
+      "passed": true
+    },
+    {
+      "position": 10,
+      "stage": "Problems",
+      "limitMilliseconds": 350,
+      "p95Milliseconds": 249.0,
+      "passed": true
+    },
+    {
+      "position": 10,
+      "stage": "preview",
+      "limitMilliseconds": 500,
+      "p95Milliseconds": 398.4,
+      "passed": true
+    },
+    {
+      "position": 90,
+      "stage": "source",
+      "limitMilliseconds": 50,
+      "p95Milliseconds": 32.5,
+      "passed": true
+    },
+    {
+      "position": 90,
+      "stage": "Problems",
+      "limitMilliseconds": 350,
+      "p95Milliseconds": 233.7,
+      "passed": true
+    },
+    {
+      "position": 90,
+      "stage": "preview",
+      "limitMilliseconds": 500,
+      "p95Milliseconds": 374.9,
+      "passed": true
+    }
+  ],
+  "exactByteRestoration": {
+    "restored": 17,
+    "total": 22
+  },
+  "recoveryFallbackCases": [
+    "comment-and-escape",
+    "display-bracket-paragraph",
+    "display-crlf-paragraph",
+    "display-dollar",
+    "display-dollar-paragraph",
+    "environment-typing",
+    "fraction",
+    "inline-dollar",
+    "inline-parenthesis",
+    "nested-group",
+    "protected-url",
+    "scale-256KiB-10percent",
+    "scale-256KiB-90percent",
+    "scale-64KiB-10percent",
+    "scale-64KiB-90percent",
+    "unexpected-close",
+    "unicode-crlf"
+  ],
+  "referenceWindowProvenance": {
+    "gitBase": "089917633075791bad8c7409921d1d9d4f5bd0bd",
+    "sourceFiles": {
+      "Sources/ModEditApp/ModEditApp.swift": "ef8890545e667908709cd45fdb23b773ab88793582633f6ddec5c4ce215fde05",
+      "Sources/ModEditAppKit/Adapters/ModEditExperimentFrontend.swift": "5264926f427e6e9f1f275155acbe20e5b2a23ebacf0c256d6a0268e8100bf348",
+      "Sources/ModEditAppKit/Adapters/PL0WorkbenchAdapter.swift": "e9db8b5f407ed302a34a1bf70a523f262e34d5972974251a78192738450000df",
+      "Sources/ModEditAppKit/Export/PreviewExport.swift": "0d25cef79a91d6052bf3e969dcfe4a09cedba3de2ee69e33a59b8020dfe02f92",
+      "Sources/ModEditAppKit/Export/PreviewPDFExporter.swift": "0f95defddcde73770eeafea3c07809efbb81f7a09e231d4d8e4da07191b4fdd3",
+      "Sources/ModEditAppKit/Exports.swift": "203d71bc72f06ec57f915406b0284cf4108bcbd6aaab6d804c313bbc12c597fd",
+      "Sources/ModEditAppKit/Formats/AsciiDocFormat.swift": "fb8c0e1f787951ef73e829f6c8c319c6123af464ad68f1d27a635538f89bef0e",
+      "Sources/ModEditAppKit/Formats/BibTeXFormat.swift": "2b422623ffcbccec20c03b1581cf95096afc86df1578dc227a01fdcbe099df12",
+      "Sources/ModEditAppKit/Formats/CSSFormat.swift": "d75e58ca7d4442f8cf904d6de41408dc9fa290b0c549571b917957087016153b",
+      "Sources/ModEditAppKit/Formats/CachedIslandProvider.swift": "88ef8dfc3286af278992b96349814303dfefe4f97ab45ccfea1e36124367a141",
+      "Sources/ModEditAppKit/Formats/ContentTypes.swift": "50c7c64957fa67667de9e9b8711fb3033b23e22d36d170800ec874daf1dde76c",
+      "Sources/ModEditAppKit/Formats/DOTFormat.swift": "9832438eb884670dbd76d84eb2bb93ca2ca7d718d782a4f343c2ca0bb9552c61",
+      "Sources/ModEditAppKit/Formats/DocumentFormat.swift": "d7a02250a69e6f729639d46f07a01f4b842d08522b9dc1ed3eb3a07f569a6b58",
+      "Sources/ModEditAppKit/Formats/EmbeddedLanguageRegions.swift": "d9a388765b4d170cca44d911cf1f75006e709399038469a1969a8f70adab081c",
+      "Sources/ModEditAppKit/Formats/FormatRegistry.swift": "dd9a71538aaa247de286ee9c294f51d22b0846eca1876242a5e24579514835b4",
+      "Sources/ModEditAppKit/Formats/GrammarFormat.swift": "d036c764e9fb935040cfb52d5d9b9e7da37c26d5fe32e52e86bc7fff54cbe298",
+      "Sources/ModEditAppKit/Formats/HTMLFormat.swift": "8d3b9fe78fa10cdc28af5bc79cb303282d970134ee62498c3fa972aab142ecee",
+      "Sources/ModEditAppKit/Formats/JSONFormat.swift": "bd6d75b57478865d29a5aaddde83333ec32e752993b887c56c124472e9fdbced",
+      "Sources/ModEditAppKit/Formats/LaTeXFormat.swift": "e1524fa84e977e0e016873f8307bed1175484121f4f68f28e67b64921d861f8b",
+      "Sources/ModEditAppKit/Formats/LanguageProviders.swift": "3e6b58e6b5856924ddae6648c5e5ddf4642af50c802d71f14db8009d32df6d92",
+      "Sources/ModEditAppKit/Formats/MarkdownFormat.swift": "871c4b385daafa3f69f7dcbbf7156f4d559b9113dd36ca5758ba34f3a09169d4",
+      "Sources/ModEditAppKit/Formats/OrgFormat.swift": "749944bbb62075c0965b1ecf0f9260b25eabd7239beffe5fc9ede4fcd56a339a",
+      "Sources/ModEditAppKit/Formats/PL0Format.swift": "e7f61ad4a635aa87ac5010df1fee9ddcc145251c4968bb011c5f01ae9c426afc",
+      "Sources/ModEditAppKit/Formats/PlainTextFormat.swift": "ae95f44b99bd65699bff9d8a3418e47cc6d9095916510b6ea7a839e2d2f942be",
+      "Sources/ModEditAppKit/Highlighting/EditorHighlightScheduler.swift": "6a6e7fdfdd41e2730e49f6af5f4955cfd1bf2078b9d3815d3b202e1de64024ea",
+      "Sources/ModEditAppKit/Highlighting/EditorTheme.swift": "8b1852de019397c96ed8cf4761dd62836fde543515cceb8b39445ff8b273dc07",
+      "Sources/ModEditAppKit/Highlighting/StorageHighlighter.swift": "b8ce1ccad1ffdbbe249d6bc2d0911e3501aeab66074d30e505414863475c1bbf",
+      "Sources/ModEditAppKit/ModEditApplication.swift": "c7d08d838070ffc61e91442bd235383de3c8e31ff36b4c7dc185454605da0c37",
+      "Sources/ModEditAppKit/Model/EditorBuildResult.swift": "e74f9a227fa04a2868b7feaa015490b4bd76183bf46e5aa9a69e7341c156c55b",
+      "Sources/ModEditAppKit/Model/EditorDocument.swift": "af87de28c09ceb8553e81c54fbb60dfa5f814ceb375681736128122e3e796498",
+      "Sources/ModEditAppKit/Model/EditorModel.swift": "829ba2eb75f3930b2495e112c5781f3747acb15d557c3094aa8c2098415b4530",
+      "Sources/ModEditAppKit/Model/EditorPreferences.swift": "14b1f6e09b3f611430350540b1d15d9b77c1dfa097fff480d40d80d2743cf9fc",
+      "Sources/ModEditAppKit/Model/EditorSyntaxRanges.swift": "68fc7b88cae72330d3c237b9bf8016066d21e0e4b34518675a6eb9d591a96fed",
+      "Sources/ModEditAppKit/Model/LaTeXProjectNavigation.swift": "0dd7485154558a9da84cdb0237609b47deaeb990dbf50deb47e1fe2976335f1b",
+      "Sources/ModEditAppKit/Model/LaTeXSectionContext.swift": "b106740607675a59ca4b634a1caf2663c88939802ccd9deaa4989e5ac5007ac6",
+      "Sources/ModEditAppKit/Model/ModEditDocument.swift": "9c32b490236b13297ee8c61c778e000c54478b076ddbf5ff509a49191ba2209d",
+      "Sources/ModEditAppKit/Preview/DOTPreviewRenderer.swift": "5d5ccd1403f936d8d62a6f4b4c41b184978dcc5c3a5a95b4bcad151bbbb787ad",
+      "Sources/ModEditAppKit/Preview/GrammarPreviewRenderer.swift": "1778591effdcd8e4466458b7c9c32ab4074546fd85832a0593b58744417ede60",
+      "Sources/ModEditAppKit/Preview/PreviewRenderer.swift": "44365ab5fb8a19e2e55f2b328bc6e9a6cfe08faff773823aaca7089ac2a1055f",
+      "Sources/ModEditAppKit/Preview/PreviewWebViewConfiguration.swift": "cb6db86c68565b643f0db091c5cffa1a6e7c53551b4769eeddaf06874bb2119b",
+      "Sources/ModEditAppKit/Rendering/EditorRenderedProjection.swift": "beb31c489fdee648139db352597e33f3dc8cd74ce4bd25ac0ec5112136a9593c",
+      "Sources/ModEditAppKit/Rendering/RenderedEditorImageCache.swift": "2fb9d5152d08677a085cc07eaa29dfc797f9960225cab926f44be4ebdc8165bf",
+      "Sources/ModEditAppKit/Rendering/RenderedEditorStyler.swift": "00975e123b4a82b5c672d0a49fb6bcfa3ecbe456337033ee79e73e11ce899a59",
+      "Sources/ModEditAppKit/UI/DOTPreviewPane.swift": "a3b426af462d31e269d8104d028a6e51c96abd6354ff3a05750988c1c499c6a2",
+      "Sources/ModEditAppKit/UI/EditorNSTextView.swift": "3882e4e1a7be73ecf64610e35e12615ef3a92e227390e02a41e720234fd85bc5",
+      "Sources/ModEditAppKit/UI/EditorProblemsPane.swift": "7e010f44bb0842e568b5094e20f8d7f22c119ff5ec32bd2648eed9a86a24437d",
+      "Sources/ModEditAppKit/UI/EditorRootView.swift": "c1abc5f19d035125c6546a1dc33287de30154a88dd336b593f523715a9c162d1",
+      "Sources/ModEditAppKit/UI/EditorSettingsView.swift": "4eb237dffc7350ec3bb6bc36a6dd98854dc0622fd9895dcace196fb05c00df40",
+      "Sources/ModEditAppKit/UI/EditorSoftWrap.swift": "cf59921a5834e6fe49c9b527eef0f82ec406be3bd3a74f8a655e4522d4a40cf7",
+      "Sources/ModEditAppKit/UI/EditorTextView.swift": "068c07e6b1c7cf48e21774becf5c1ea17e9772ec1f9f008aa574ab7884f0f0fd",
+      "Sources/ModEditAppKit/UI/GrammarExamplesPane.swift": "2a670d138157717e99554982a396d12736df688f5d09a4c33ce79997202d90ad",
+      "Sources/ModEditAppKit/UI/LaTeXSectionContextBar.swift": "1f9c0b8ffedfb54f832651176b4efb3846dbf9bed6c97faa282ed9cdc2bf6fc6",
+      "Sources/ModEditAppKit/UI/LineNumberRulerView.swift": "1760fa3176486b623bc8df32e22325820433ef28d854b40c8c3fa8d1636e3f5b",
+      "Sources/ModEditAppKit/UI/PreviewPane.swift": "fa919ba98d80604467e6a76dda4d5f999b82fb9ae70e300e54570a0062d108ed",
+      "Sources/ModEditAppKit/UI/ProjectionInspector.swift": "5af0f98cfe72caa6e07a93537cd93730d8f8b696d8aacade62f3a233bbddcb88",
+      "Sources/ModEditAppKit/Workbench/GrammarWorkbenchHotReloadClient.swift": "34714783f4d94d61f68ee6b67670f71f85b37d72880565dc5222b0d2b18696eb",
+      "Sources/ModEditAppKit/Workbench/PL0EditorVisualization.swift": "8a19bb96428d7cc83d01525426dbee2129760f73b77df5be0c6bbb02d7ab0687",
+      "Sources/ModEditAppKit/Workbench/PL0InspectorSourceLinks.swift": "e7b412d94abdffd59843ac657cbc97ed9aa0f64c27985887b8d7f0e9c87b02fb",
+      "Sources/ModEditAppKit/Workbench/PL0WorkbenchPane.swift": "419610af180c7c1a742fb24c36b384f4a50541d72d95da14d2e7a472311cfccb",
+      "Sources/ModEditCore/Export/HTMLResourceEmbedder.swift": "03494d300e5bafc36cc8ad93efdf039dbb2ecc704186c74edafbc3aecd1f5252",
+      "Sources/ModEditCore/Export/PreviewPDFOptions.swift": "d86e2336ca2650311141a1ab798138b894da7d8f3e17f6e8bdaea271d26b5143",
+      "Sources/ModEditCore/Formats/FormatPreferenceStore.swift": "94a75a138751f3d0c2faa108c0884caf8311bb4f3c0910c3baca3ec4d2232130",
+      "Sources/ModEditCore/Highlighting/DirtyRange.swift": "36e7f86acc1787e84664ba63f379ca85613f8e8d6e4190860075dff8e277dd0a",
+      "Sources/ModEditCore/Highlighting/HTMLScanner.swift": "38ebf2f52d762f8f50376469e84f1f6994e6c3859f05fecd667c171872aabd6c",
+      "Sources/ModEditCore/Highlighting/MarkdownScanner.swift": "c3a8ba59fdb5a2959eca1449ebf574671916b6a554663846e67dc7333195e4c4",
+      "Sources/ModEditCore/Highlighting/StatefulScanner.swift": "4e4bd3eb3b4ddf536d5569915f415ac500dea3897c52407859516a9cdeaab29d",
+      "Sources/ModEditCore/Highlighting/Token.swift": "ebc5ea4a8fc1dbbd9b5dc3ecee7ceb340c4a09bfd14200be70d287a924d1d9b1",
+      "Sources/ModEditCore/IO/TextIO.swift": "ebd3bcd9f9c11af3e7ce8e0038a2b661dd569a911b13881f8d839ff6dbb4774a",
+      "Sources/ModEditCore/Model/EditorSourceTransition.swift": "a1198077c3855a30e7963a38a9b40ea93537b3afd12c7e6227e61b433c6b6507",
+      "Sources/ModEditCore/Model/EditorTextDocument.swift": "0f5793a642c5766b4548fa0f5806bfe14519ca748026fa513aa1346e379a9a3c",
+      "Sources/ModEditCore/Model/LineIndex.swift": "eaf90cd3ca5ce30f3fd010000202d69dfca8d3578af7314778adcc3e4871a6ce",
+      "Sources/ModEditCore/Model/LineNumberSource.swift": "caaff7118bafa77e7a9e98db8c867056ee2caf984627341ea1b9f5a768309fee",
+      "Sources/ModEditCore/Model/MarkdownAuthoringSession.swift": "722c909488df334333073c11945e79cc507971b5b1064f29d9427bd5cdcfcae9",
+      "Sources/ModEditCore/Model/UTF16TextBuffer.swift": "592662c1c7403d6163b7de8c352e78df6e7b8de48269ec3799735c52daa7618b",
+      "Sources/ModEditCore/Preview/DOTPDF.swift": "120fd0da6fa3dd5396252f22eefdfde81841fed55f7131ff595bc57a852bba00",
+      "Sources/ModEditCore/Preview/DOTPreviewLayout.swift": "13cfff4a13914e16c68f9cf68d804bc5803d16acadb5e04abcc02ecee69a0a25",
+      "Sources/ModEditCore/Preview/DOTSVG.swift": "8b4e4e91705c9f94c50ec0ca965149aa60ec454b63ccb68f91ca7bd9405a810d",
+      "Sources/ModEditCore/Preview/FormulaCache.swift": "eb24c88cad8cd3c67fef7c03dfbef412298365b9ec3395cdbbf3a9856dbf503c",
+      "Sources/ModEditCore/Preview/HTMLEscaping.swift": "378b9c5851ce0d31a7190ff750681b63bd30c3ee6c3ab12468bf1b7f72f5614f",
+      "Sources/ModEditCore/Preview/LaTeXHTML.swift": "a8e9fa02661865b15012ba7d223b062e54af73e43154d6cd682920a548e3622b",
+      "Sources/ModEditCore/Preview/LaTeXPreviewSession.swift": "6ae7e303822ff8c4be40e61b8d63b5641728c481a3d1c33c1b66d0e9e3043544",
+      "Sources/ModEditCore/Preview/MarkdownHTML.swift": "caa20529e9f4694e89d768202c849a241a0210c5a9cea56b86f26732a59e6cc6",
+      "Sources/ModEditCore/Preview/PreviewLimits.swift": "fcb62c8c40957abc6ab19bada007af8084ac1c7b99d20f900e2a1086c74775c7",
+      "Sources/ModEditCore/Preview/PreviewNavigationPolicy.swift": "61f8da34de87392c5c5449247535a05315fafc38697f71ca5b6697b1a01bcf7e",
+      "Sources/ModEditCore/Preview/PreviewScrollSync.swift": "a9b25e5c3f38a7efbdaab952a2044a8530f3a3a339b82697782bea2a9dae3575",
+      "Sources/ModEditCore/Preview/RegexReplace.swift": "ed0554716f19bf012c9cf21a374b56dfdc2a73870953471c35e6d5a8aba80a0c",
+      "Sources/ModEditCore/Preview/RenderedHTML.swift": "bdf1135053832a5fccf573e86b3d0f266f9f608925a1d3ba4765438c5acfbe6f",
+      "Sources/ModEditCore/Preview/TypesetMath.swift": "948a4eecb61102b4a1f9cb3a3433b2b1b49da289e8d16c2c1ebde57816200a9e",
+      "Sources/ModEditCore/Rendering/EditorProjection.swift": "268f7ce98bac091c900996c776f4a25640ab61a0be22c1a67386b1e30ed0996e",
+      "Sources/ModEditCore/Rendering/RenderedEditorPresentation.swift": "807d7e34cdf481df014055b635ce2eb69457844bb79581f7faada2dbe0bcb8a3",
+      "Sources/ModEditCore/Version.swift": "b3d99c022875c54b8c19e69cb770cd46975f06fb5dd17218ec7158c83908d194",
+      "Sources/ModEditExperimentCLI/ExperimentCLI.swift": "46cff001a079c0f040d7a494528560fab07e6441ebac4e623556513c691c57cb",
+      "Sources/RenderedText/Exports.swift": "de9c4216ec886cd28924ec1ef765c675b5b0a47a534416c79caa7b1c200ca935"
+    },
+    "benchmarkSHA256": "2647c634a37c7d0828505a744b30216043c5e6fade281f58d298ef64fc0e7bd7",
+    "optimizedTestExecutableSHA256": "eeb89cf793714e2027ce5312949f126be417a25408937c474b9659f7b3f4bfca",
+    "buildDescriptionSHA256": "56e8b96935a44b791044ba24246e8023be6e8d1f980857dc430c4d6a8feeb09e",
+    "invocation": "MODEDIT_BENCHMARK=1 swift test -c release --skip-build --filter measureWindowEditingLoop",
+    "dependencies": [
+      {
+        "identity": "asciidoc-languagekit",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/hakkabon/AsciiDoc-LanguageKit.git",
+        "state": {
+          "revision": "54340778f614c1427bcb0f7ca6d26a7dec866ad2",
+          "version": "0.1.1"
+        }
+      },
+      {
+        "identity": "bibtex-languagekit",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/hakkabon/BibTeX-LanguageKit.git",
+        "state": {
+          "revision": "a8db5c8532c7698b4a3c68bc8dbadcae4ec2988f",
+          "version": "0.1.1"
+        }
+      },
+      {
+        "identity": "compiler",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/hakkabon/Compiler.git",
+        "state": {
+          "revision": "041d7184df67ce7ff263aba3e26ccee53740fcc9",
+          "version": "0.10.2"
+        }
+      },
+      {
+        "identity": "css-languagekit",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/hakkabon/CSS-LanguageKit.git",
+        "state": {
+          "revision": "3eb41316c69b0898e47ad134147bfd91cde6b75b",
+          "version": "0.2.3"
+        }
+      },
+      {
+        "identity": "cyk-parser",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/hakkabon/CYK-Parser.git",
+        "state": {
+          "revision": "906b4e9139097cc6c6b414a6fca75c3ad95d74c4",
+          "version": "0.3.3"
+        }
+      },
+      {
+        "identity": "dot-languagekit",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/hakkabon/DOT-LanguageKit.git",
+        "state": {
+          "revision": "ffb228c5e51663ae387a1bea83570ee44cf78640",
+          "version": "0.2.5"
+        }
+      },
+      {
+        "identity": "earley-parser",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/hakkabon/Earley-Parser.git",
+        "state": {
+          "revision": "4a0ddfaa0bd51a73edc448eab0b9212ce60c71bd",
+          "version": "0.10.2"
+        }
+      },
+      {
+        "identity": "earley-tableparser",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/hakkabon/Earley-TableParser.git",
+        "state": {
+          "revision": "ceb439cc1764e4e6042dc40891b4335b2cde8a62",
+          "version": "0.3.3"
+        }
+      },
+      {
+        "identity": "grammar",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/hakkabon/Grammar.git",
+        "state": {
+          "revision": "f1a463faaa9d7ab23524a1168d20de460a36714d",
+          "version": "0.9.1"
+        }
+      },
+      {
+        "identity": "grammar-languagekit",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/hakkabon/Grammar-LanguageKit.git",
+        "state": {
+          "revision": "478606b234e530c4a6128a782fb5154b6a13fe87",
+          "version": "0.3.1"
+        }
+      },
+      {
+        "identity": "grammardiagram",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/hakkabon/GrammarDiagram.git",
+        "state": {
+          "revision": "3da929c9ee5317f04833d325a9d55850a1f42499",
+          "version": "0.1.1"
+        }
+      },
+      {
+        "identity": "grammartokenizer",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/hakkabon/GrammarTokenizer.git",
+        "state": {
+          "revision": "71a0bf3fa9f2bfe3399ba10ffd2b33eb4826c989",
+          "version": "0.1.0"
+        }
+      },
+      {
+        "identity": "graphviz",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/SwiftDocOrg/GraphViz",
+        "state": {
+          "revision": "74b6cbd8c5ecea9f64d84c4e1c88d65604dd033f",
+          "version": "0.4.1"
+        }
+      },
+      {
+        "identity": "incremental-parsing",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/hakkabon/Incremental-Parsing.git",
+        "state": {
+          "revision": "d4995a0efaa386b7e678118d4ab747aaf089b2d0",
+          "version": "0.33.0"
+        }
+      },
+      {
+        "identity": "json-languagekit",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/hakkabon/JSON-LanguageKit.git",
+        "state": {
+          "revision": "27780d615b3c811f322ffc5471e030513b48b1d1",
+          "version": "0.2.2"
+        }
+      },
+      {
+        "identity": "language-tooling",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/hakkabon/Language-Tooling.git",
+        "state": {
+          "revision": "a1b120214628409781d86f327c09b93310e3a269",
+          "version": "0.10.6"
+        }
+      },
+      {
+        "identity": "latex-languagekit",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/hakkabon/LaTeX-LanguageKit.git",
+        "state": {
+          "revision": "29a10caef8a3019e1d9b1166be5209682e2f6d60",
+          "version": "0.4.2"
+        }
+      },
+      {
+        "identity": "lexer",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/hakkabon/Lexer.git",
+        "state": {
+          "revision": "aec609e7b166c1e894e9f043599dc9f02252ef65",
+          "version": "0.12.2"
+        }
+      },
+      {
+        "identity": "lexer-fsa",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/hakkabon/Lexer-FSA.git",
+        "state": {
+          "revision": "777ea30c2f1d5f929e94971c2176b45c2ce8fae5",
+          "version": "0.2.0"
+        }
+      },
+      {
+        "identity": "ll-parsing",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/hakkabon/LL-Parsing.git",
+        "state": {
+          "revision": "cb877e01ab05aa94679d38b71dff90a3ccf86f19",
+          "version": "0.5.4"
+        }
+      },
+      {
+        "identity": "lr-parsing",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/hakkabon/LR-Parsing.git",
+        "state": {
+          "revision": "a4371341a9f91b26c527c42e8187221539f2fb32",
+          "version": "0.8.2"
+        }
+      },
+      {
+        "identity": "markdown-languagekit",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/hakkabon/Markdown-LanguageKit.git",
+        "state": {
+          "revision": "1fb9f7450d7afddf631377fb8b39ed7e76920a96",
+          "version": "0.2.0"
+        }
+      },
+      {
+        "identity": "modedit-bundled-languages",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/hakkabon/ModEdit-Bundled-Languages.git",
+        "state": {
+          "revision": "18458ebc53fc0f7bc5fcc38a3495732b1ca1cd57",
+          "version": "0.1.0"
+        }
+      },
+      {
+        "identity": "org-languagekit",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/hakkabon/Org-LanguageKit.git",
+        "state": {
+          "revision": "d2c33656e6b0c5c8125eaa81bce2549211e58709",
+          "version": "0.1.1"
+        }
+      },
+      {
+        "identity": "parser",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/hakkabon/Parser.git",
+        "state": {
+          "revision": "852eeed7218b8547374da02f1edc29070508bf4d",
+          "version": "0.12.1"
+        }
+      },
+      {
+        "identity": "pl0-languagekit",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/hakkabon/PL0-LanguageKit.git",
+        "state": {
+          "revision": "f4640881bcfb6c904f719fc1d2b764555a5ea0b9",
+          "version": "0.16.5"
+        }
+      },
+      {
+        "identity": "railroad",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/hakkabon/Railroad.git",
+        "state": {
+          "revision": "6e0ce6837df5a0389e558f23b81713722de58999",
+          "version": "0.1.0"
+        }
+      },
+      {
+        "identity": "rnglr-parser",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/hakkabon/RNGLR-Parser.git",
+        "state": {
+          "revision": "99ca565448a9b3b36a4f047f32d5f09392aa3280",
+          "version": "0.10.1"
+        }
+      },
+      {
+        "identity": "shellout",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/JohnSundell/ShellOut.git",
+        "state": {
+          "revision": "e1577acf2b6e90086d01a6d5e2b8efdaae033568",
+          "version": "2.3.0"
+        }
+      },
+      {
+        "identity": "swift-algorithms",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/apple/swift-algorithms",
+        "state": {
+          "revision": "87e50f483c54e6efd60e885f7f5aa946cee68023",
+          "version": "1.2.1"
+        }
+      },
+      {
+        "identity": "swift-argument-parser",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/apple/swift-argument-parser.git",
+        "state": {
+          "revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+          "version": "1.8.2"
+        }
+      },
+      {
+        "identity": "swift-cmark",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/swiftlang/swift-cmark.git",
+        "state": {
+          "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+          "version": "0.9.0"
+        }
+      },
+      {
+        "identity": "swift-layout",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/hakkabon/Swift-Layout.git",
+        "state": {
+          "revision": "1c282a3aafb03cb019a9966a42cfa568365f90a1",
+          "version": "0.0.3"
+        }
+      },
+      {
+        "identity": "swift-markdown",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/swiftlang/swift-markdown.git",
+        "state": {
+          "revision": "ea79e83c8744d2b50b0dc2d5bbd1e857e1253bf9",
+          "version": "0.6.0"
+        }
+      },
+      {
+        "identity": "swift-numerics",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/apple/swift-numerics.git",
+        "state": {
+          "revision": "0c0290ff6b24942dadb83a929ffaaa1481df04a2",
+          "version": "1.1.1"
+        }
+      },
+      {
+        "identity": "terminalcolors",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/hakkabon/TerminalColors.git",
+        "state": {
+          "revision": "7e2d921425320e72822cbf5b8d17126b73655908",
+          "version": "0.1.0"
+        }
+      },
+      {
+        "identity": "yaml-languagekit",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/hakkabon/YAML-LanguageKit.git",
+        "state": {
+          "revision": "1e5f19bf5e990cc52a7cf791e9359c64b5105936",
+          "version": "0.1.1"
+        }
+      }
+    ]
+  },
+  "schemaVersion": 1,
+  "policy": {
+    "schemaVersion": 1,
+    "minimumMeasuredUpdates": 9,
+    "candidateUpdateP95Milliseconds": {
+      "reuse-64KiB-10percent": 16,
+      "reuse-64KiB-90percent": 16,
+      "reuse-256KiB-10percent": 32,
+      "reuse-256KiB-90percent": 32,
+      "scale-64KiB-10percent": 50,
+      "scale-64KiB-90percent": 50,
+      "scale-256KiB-10percent": 100,
+      "scale-256KiB-90percent": 100
+    },
+    "requiredScopeScenarios": [
+      "nested-group",
+      "fraction",
+      "inline-dollar",
+      "inline-parenthesis",
+      "unicode-crlf",
+      "comment-and-escape",
+      "display-dollar-paragraph",
+      "display-bracket-paragraph",
+      "math-environment-paragraph",
+      "display-crlf-paragraph"
+    ],
+    "windowP95Milliseconds": {
+      "source": 50,
+      "Problems": 350,
+      "preview": 500
+    },
+    "rationale": "Engineering adoption budgets for the supported 64/256 KiB trial, not general performance guarantees. Clean parser work is bounded to roughly one/two 60 Hz frame intervals; malformed updates receive a larger bounded allowance. Native source draw, diagnostics and preview include normal debounce. A parser-only pass cannot establish whole-window eligibility."
+  },
+  "executableSHA256": "9b317cf1129b9d9a9d4a5eb1f71db07c69dcaa242a83ffba91a580b899323642",
+  "repeats": 3,
+  "freshComparisons": 5742,
+  "exportedRuns": 522,
+  "sourceFiles": {
+    "Experiments/LaTeXCore/AdoptionPolicy.json": "edff6797f285933a9616818055cbecae990b6559b62ba56d073b49f8157d06f8",
+    "Package.resolved": "145579b2f4045457340b94c16fdf0e3a27b2de7059a3242f78273826ebca0a9c",
+    "Package.swift": "5fe56319d9bc0ce0a3322cd47138b641ce2afb08e3171a3800c08a5868ad286e",
+    "Scripts/latex-adoption.py": "c7fcba1ed0f3ca486d4f484580e74dd995601ebad946af83c56e51e2e2643e48",
+    "Sources/LaTeXGrammarExperiment/Corpus.swift": "abcb92bf65de2b4c92469e49b6baf3087073d93272b8ff854e1353da2181da01",
+    "Sources/LaTeXGrammarExperiment/Experiment.swift": "78baeb0a8babc690a3bb235d569627ca3bb234e993cd199e937256ee8737de98",
+    "Sources/LaTeXGrammarExperiment/ExperimentEvidence.swift": "a20f4d2e291e94700e757ce4dee942d73417b924be75cb8ce12afc0d7f6dee61",
+    "Sources/LaTeXGrammarExperiment/GrammarEngine.swift": "380f2843f048319c942cd754323f4f87b138301618b9604ee029506e114636a5",
+    "Sources/LaTeXGrammarExperiment/Resources/InterruptedEdits.json": "60284c32037d122cc453aeb54fc06d2a51ac4c4bc81e03ee478e88011899145c",
+    "Sources/LaTeXGrammarExperiment/Resources/LaTeXCore.grammar": "a39e1cc0579550713ec55df04f7ccccac447c1c7f9e74cc0638c77618a58524f",
+    "Sources/LaTeXGrammarExperiment/Runner.swift": "ff248ae254b0d49668a8ed214625c44b659f3f10fbdb36c48fadab52fce36c06",
+    "Sources/LaTeXLanguage/LaTeXEnvironmentValidator.swift": "6ea52e72f949124ccef77b839c05fb0606a1e44e6db57d4c770e3547fa400978",
+    "Sources/LaTeXLanguage/LaTeXLabelIndex.swift": "7b40d916ba2ef94b8992de65c9ea14c9d58fd78b495a4551f5b6674a286626ec",
+    "Sources/LaTeXLanguage/LaTeXParser.swift": "bebc6e6dae5d26286ccc859ff287719ebdf61d196fb2cbcb7b5ba14c14771028",
+    "Sources/LaTeXLanguage/LaTeXProjectSession.swift": "d274de530a5f0adf36ea63ad21b8db271ab9d8b521b6dfcf623f7be7cfd31d3e",
+    "Sources/LaTeXLanguage/LaTeXRecoveryTooling.swift": "b88785ab66658eddcec11460f985284793a0979de0a973b8fa7d4b8cadd5ef9e",
+    "Sources/LaTeXLanguage/Symbols.swift": "4c4e90a5e043e9689bf7eeec7e2e3cbc3162ec7df043bcfcd6166cc9c9d3c2dc"
+  },
+  "gitBase": "29a10caef8a3019e1d9b1166be5209682e2f6d60",
+  "dependencies": [
+    {
+      "identity": "bibtex-languagekit",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/hakkabon/BibTeX-LanguageKit.git",
+      "state": {
+        "revision": "8c73048bd6d2427d438e97770cda65c7f230af00",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "identity": "grammar",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/hakkabon/Grammar.git",
+      "state": {
+        "revision": "f1a463faaa9d7ab23524a1168d20de460a36714d",
+        "version": "0.9.1"
+      }
+    },
+    {
+      "identity": "grammardiagram",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/hakkabon/GrammarDiagram.git",
+      "state": {
+        "revision": "3da929c9ee5317f04833d325a9d55850a1f42499",
+        "version": "0.1.1"
+      }
+    },
+    {
+      "identity": "grammartokenizer",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/hakkabon/GrammarTokenizer.git",
+      "state": {
+        "revision": "71a0bf3fa9f2bfe3399ba10ffd2b33eb4826c989",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "identity": "graphviz",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/SwiftDocOrg/GraphViz",
+      "state": {
+        "revision": "74b6cbd8c5ecea9f64d84c4e1c88d65604dd033f",
+        "version": "0.4.1"
+      }
+    },
+    {
+      "identity": "incremental-parsing",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/hakkabon/Incremental-Parsing.git",
+      "state": {
+        "revision": "d4995a0efaa386b7e678118d4ab747aaf089b2d0",
+        "version": "0.33.0"
+      }
+    },
+    {
+      "identity": "language-tooling",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/hakkabon/Language-Tooling.git",
+      "state": {
+        "revision": "a247f6a9598758be29a54577ae4836d0e5b33792",
+        "version": "0.10.5"
+      }
+    },
+    {
+      "identity": "lexer",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/hakkabon/Lexer.git",
+      "state": {
+        "revision": "aec609e7b166c1e894e9f043599dc9f02252ef65",
+        "version": "0.12.2"
+      }
+    },
+    {
+      "identity": "lexer-fsa",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/hakkabon/Lexer-FSA.git",
+      "state": {
+        "revision": "777ea30c2f1d5f929e94971c2176b45c2ce8fae5",
+        "version": "0.2.0"
+      }
+    },
+    {
+      "identity": "ll-parsing",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/hakkabon/LL-Parsing.git",
+      "state": {
+        "revision": "cb877e01ab05aa94679d38b71dff90a3ccf86f19",
+        "version": "0.5.4"
+      }
+    },
+    {
+      "identity": "parser",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/hakkabon/Parser.git",
+      "state": {
+        "revision": "852eeed7218b8547374da02f1edc29070508bf4d",
+        "version": "0.12.1"
+      }
+    },
+    {
+      "identity": "shellout",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/JohnSundell/ShellOut.git",
+      "state": {
+        "revision": "e1577acf2b6e90086d01a6d5e2b8efdaae033568",
+        "version": "2.3.0"
+      }
+    },
+    {
+      "identity": "swift-algorithms",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/apple/swift-algorithms",
+      "state": {
+        "revision": "87e50f483c54e6efd60e885f7f5aa946cee68023",
+        "version": "1.2.1"
+      }
+    },
+    {
+      "identity": "swift-argument-parser",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/apple/swift-argument-parser.git",
+      "state": {
+        "revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+        "version": "1.8.2"
+      }
+    },
+    {
+      "identity": "swift-numerics",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/apple/swift-numerics.git",
+      "state": {
+        "revision": "0c0290ff6b24942dadb83a929ffaaa1481df04a2",
+        "version": "1.1.1"
+      }
+    },
+    {
+      "identity": "terminalcolors",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/hakkabon/TerminalColors.git",
+      "state": {
+        "revision": "7e2d921425320e72822cbf5b8d17126b73655908",
+        "version": "0.1.0"
+      }
+    }
+  ],
+  "environment": {
+    "architecture": "x86_64",
+    "boundary": "Lexer, token adaptation, parser update and environment validation; construction, edit inference, fresh checks and encoding excluded.",
+    "buildConfiguration": "release",
+    "candidateEnvironmentPolicy": "Complete literal CST environment pairs must match case-sensitively; closing-name replacements owned by LaTeXLanguage.",
+    "candidateRuntime": "Incremental lexing and clean completed-rule memoization; unmatched boundaries force a normal recovery parse.",
+    "cost": "Syntax inserts/deletes cost one; skips cost token count. One environment-name correction costs one, exported as delete(1)+insert(0). Rejected parses may export zero repairs.",
+    "executionOrder": "LL followed by reference",
+    "freshTiming": "Full lexer plus stateless LL parse; engine construction excluded; not an isolated parser speedup measurement.",
+    "iterations": "9",
+    "llMinimumVersion": "0.5.4",
+    "llRecoveryPolicy": "unmatched group/inline at BREAK, PARAGRAPH or EOF; display at PARAGRAPH or EOF; protect ancestor closers; discard unmatched closers",
+    "operatingSystem": "Version 15.8.3 (Build 24H241)",
+    "p95": "Nearest-rank p95 of nine measured raw update durations per history step; not a window latency.",
+    "parserReuse": "Accepted syntax only; exact token/gap and lookahead proof; UTF-16 range relocation; language constraints rerun.",
+    "processorCount": "4",
+    "protectedTextPolicy": "Grammar lexical islands: verbatim/verbatim* to exact closer or EOF; URL to unescaped closing brace or line break. Token-boundary lexer restarts.",
+    "quality": "Insertion spelling, byte restoration, repaired recognition, and explicit TAIL scope assertions are separate observations.",
+    "reference": "Compiled LaTeXLanguage.LaTeXParser source",
+    "referenceProvenance": "Source file hashes and git base revision are recorded by the adoption campaign; not a frozen 0.2.0 binary.",
+    "referenceStatus": "Accepted means the reference API exported no insertion repairs.",
+    "referenceTokenSnapshot": "Unavailable from the reference API; token array is empty.",
+    "tailRetentionMetric": "TAIL in leaves; scope containment verified separately by focused tests",
+    "warmups": "2"
+  },
+  "archives": [
+    {
+      "run": 1,
+      "experimentSHA256": "fda0bafb7c90131c1c895fa4255182c52f4b8717f9017148438761778c14b022",
+      "observationsSHA256": "e0c7412a3f138a75477162d91df3c1edf711367af25dad0abee2d24d248b7e27"
+    },
+    {
+      "run": 2,
+      "experimentSHA256": "0ff629713c68a75dcc092ff6af8ee73a4cbaa3d1603c1e34f1b64f50b850af31",
+      "observationsSHA256": "ba9c9de3d0c301f5b6a354caabc324498122a75c50493f8550df71029b1c9ab2"
+    },
+    {
+      "run": 3,
+      "experimentSHA256": "9c5eb3d4d1aa8fd2a14fc3a6b0ba634b61c981000b66ebc3687b42f932b761ef",
+      "observationsSHA256": "2d750cd7cb2f264f54ab645ee848c6ea1a9a3862c3f24413f85949a42d5ebed4"
+    }
+  ],
+  "windowLogSHA256": "9c826ec7c130031b1704a7df6939148ad94fc1a36573eda26e97dd5a8e26755f"
+}

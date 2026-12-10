@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "minimumMeasuredUpdates": 9,
+  "candidateUpdateP95Milliseconds": {
+    "reuse-64KiB-10percent": 16,
+    "reuse-64KiB-90percent": 16,
+    "reuse-256KiB-10percent": 32,
+    "reuse-256KiB-90percent": 32,
+    "scale-64KiB-10percent": 50,
+    "scale-64KiB-90percent": 50,
+    "scale-256KiB-10percent": 100,
+    "scale-256KiB-90percent": 100
+  },
+  "requiredScopeScenarios": [
+    "nested-group",
+    "fraction",
+    "inline-dollar",
+    "inline-parenthesis",
+    "unicode-crlf",
+    "comment-and-escape",
+    "display-dollar-paragraph",
+    "display-bracket-paragraph",
+    "math-environment-paragraph",
+    "display-crlf-paragraph"
+  ],
+  "windowP95Milliseconds": {
+    "source": 50,
+    "Problems": 350,
+    "preview": 500
+  },
+  "rationale": "Engineering adoption budgets for the supported 64/256 KiB trial, not general performance guarantees. Clean parser work is bounded to roughly one/two 60 Hz frame intervals; malformed updates receive a larger bounded allowance. Native source draw, diagnostics and preview include normal debounce. A parser-only pass cannot establish whole-window eligibility."
+}

@@ -91,7 +91,7 @@ struct Experiment {
                             rebuilt: output.metrics.generatedTokenCount, dimension: .tokens, time: llMedian,
                             parserMetrics: output.parserMetrics, freshTime: median(times["fresh.\(step)"]!)))
                         runs.append(try makeRun(scenario: scenario.id, step: step, source: sample.text,
-                            engine: "reference", grammar: "LaTeXLanguage.LaTeXParser/0.2.0@ead59d6",
+                            engine: "reference", grammar: "LaTeXLanguage.LaTeXParser/reference-source-v6",
                             tokens: [], diagnostics: refDiagnostics, recovery: referenceRepairs,
                             status: referenceStatus, incremental: step > 0,
                             reused: reference.reusedNodeCount, rebuilt: syntax.nodes.count - reference.reusedNodeCount,
@@ -116,7 +116,11 @@ struct Experiment {
                                 rebuiltRules: engine == "ll" ? output.parserMetrics.rebuiltRules : nil,
                                 reusedParserTokens: engine == "ll" ? output.parserMetrics.reusedTokens : nil,
                                 recoveryFallback: engine == "ll" ? output.parserMetrics.recoveryFallback : nil,
-                                freshMedianNanoseconds: engine == "ll" ? median(times["fresh.\(step)"]!) : nil))
+                                freshMedianNanoseconds: engine == "ll" ? median(times["fresh.\(step)"]!) : nil,
+                                updateP95Nanoseconds: percentile95(times["\(engine).\(step)"]!),
+                                repairedAccepted: engine == "ll" ? repairedAccepted(sample.text, repairs) : nil,
+                                followingParagraphScopes: engine == "ll" ? output.followingParagraphScopes : nil,
+                                expectedFollowingScopes: sample.expectedFollowingScopes))
                         }
                     }
                     old = sample.text
@@ -124,17 +128,17 @@ struct Experiment {
             }
         }
 
-        return (try .init(id: "latex-core-ll-state-reuse-v5", title: "LaTeX LL grammar recovery trial", runs: runs,
+        return (try .init(id: "latex-core-ll-adoption-v6", title: "LaTeX LL grammar recovery trial", runs: runs,
             metadata: [
                 "buildConfiguration": configuration,
                 "operatingSystem": environment.operatingSystem,
                 "architecture": environment.architecture,
                 "processorCount": String(environment.processorCount),
-                "llRecoveryPolicy": "unmatched group/inline at BREAK or EOF; display at EOF; protect ancestor closers; discard unmatched closers",
+                "llRecoveryPolicy": "unmatched group/inline at BREAK, PARAGRAPH or EOF; display at PARAGRAPH or EOF; protect ancestor closers; discard unmatched closers",
                 "llMinimumVersion": "0.5.4",
                 "tailRetentionMetric": "TAIL in leaves; scope containment verified separately by focused tests",
-                "reference": "LaTeX-LanguageKit 0.2.0",
-                "referenceCommit": "ead59d6",
+                "reference": "Compiled LaTeXLanguage.LaTeXParser source",
+                "referenceProvenance": "Source file hashes and git base revision are recorded by the adoption campaign; not a frozen 0.2.0 binary.",
                 "referenceStatus": "Accepted means the reference API exported no insertion repairs.",
                 "referenceTokenSnapshot": "Unavailable from the reference API; token array is empty.",
                 "protectedTextPolicy": "Grammar lexical islands: verbatim/verbatim* to exact closer or EOF; URL to unescaped closing brace or line break. Token-boundary lexer restarts.",
@@ -145,7 +149,8 @@ struct Experiment {
                 "freshTiming": "Full lexer plus stateless LL parse; engine construction excluded; not an isolated parser speedup measurement.",
                 "iterations": String(iterations), "warmups": "2",
                 "executionOrder": "LL followed by reference",
-                "quality": "Insertion spelling, exact source restoration and TAIL tree membership are separate observations.",
+                "quality": "Insertion spelling, byte restoration, repaired recognition, and explicit TAIL scope assertions are separate observations.",
+                "p95": "Nearest-rank p95 of nine measured raw update durations per history step; not a window latency.",
                 "cost": "Syntax inserts/deletes cost one; skips cost token count. One environment-name correction costs one, exported as delete(1)+insert(0). Rejected parses may export zero repairs."
             ]), observations)
     }
