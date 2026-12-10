@@ -111,16 +111,16 @@ method-not-found responses. Malformed JSON gets a parse-error response; malforme
 framing closes the transport because its next boundary cannot be trusted.
 Bodies are limited to 8 MiB and headers to 8 KiB.
 
-The driver processes messages serially, so diagnostics cannot overtake a later
-edit. Cancellation notifications are accepted but do not interrupt an analysis.
+The driver orders ordinary messages so diagnostics cannot overtake a later
+edit, while cancellation notifications reach the active request independently.
 The library's `process` entry point also expects a serial caller, one per client.
 LaTeX syntax parsing retains safe checkpoints across edits and unchanged project
 facts are reused. Forming the current text/difference and publishing diagnostics
 still visits source data; this is not a rope or a claim of sublinear end-to-end
 scheduling. Changed BibTeX files use the kit's existing full parse.
 
-Completion, hover, semantic tokens, formatting, pull diagnostics, transports
-other than stdio and workspace-wide discovery are not advertised. Recovery,
+Formatting, pull diagnostics, semantic-token range/delta, transports other than
+stdio and workspace-wide discovery are not advertised. Recovery,
 reference and rename policies are language-owned, while framing, stdio and
 versioned recovery-action encoding are shared through LanguageToolingLSP.
 
@@ -163,3 +163,26 @@ command family participates; this does not introduce additional reference macros
 In the Neovim callback above, add `vim.lsp.buf.references`, `vim.lsp.buf.rename`
 and `vim.lsp.buf.code_action` mappings as desired. The smoke test applies a brace
 repair and a citation rename to two unsaved buffers and verifies bindings afterward.
+
+## Completion, hover, semantic tokens and cancellation
+
+Control-word completion replaces the whole word including its backslash. Literal
+`\ref{...}` and citation-key completion use the current include/bibliography
+closure, including unsaved bibliography buffers. The supported first profile
+covers simple required key groups (and comma-separated citation keys); optional
+citation notes, macro-generated keys and arbitrary TeX expansion are not claimed.
+Comments and verbatim examples do not offer completions. Hover describes known
+control words or resolved label/citation bindings with their declaration file.
+
+Full-document semantic tokens color CST control words, delimiters, comments and
+protected examples, plus project-owned label/citation keys. Bibliography buffers
+currently expose entry-key declarations rather than a complete BibTeX theme.
+All positions are UTF-16. Full results carry the current open-buffer version in
+their result ID; delta/range requests and completion resolution/snippets are not
+advertised. The production parser and its recovery policy are unchanged.
+
+`LanguageServerStdio` receives cancellation separately from ordered document work.
+Queued queries can be skipped; active tasks are cancelled cooperatively and
+return one -32800 response. Unknown/completed IDs are ignored. Synchronous parsing
+and project analysis are not forcibly preempted: the scheduler waits for them to
+unwind before processing another edit. No text-sync notification is cancelled.

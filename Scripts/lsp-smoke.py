@@ -90,6 +90,16 @@ def run(executable):
                 "uri": bib.as_uri(), "languageId": "bibtex", "version": 1,
                 "text": "😀\n@book{new,title={Buffer}}"}})
             assert all("Unresolved citation" not in d["message"] for d in diagnostics(events, root.as_uri()))
+            caps = initialized["result"]["capabilities"]
+            assert caps["completionProvider"]["triggerCharacters"] == ["\\", "{", ","]
+            assert caps["hoverProvider"] and caps["semanticTokensProvider"]["full"]
+            keys, _ = request("textDocument/completion", {"textDocument": {"uri": root.as_uri()}, "position": {"line": 1, "character": 12}})
+            assert keys["result"]["items"][0]["label"] == "new"
+            hover, _ = request("textDocument/hover", {"textDocument": {"uri": root.as_uri()}, "position": {"line": 1, "character": 10}})
+            assert "refs.bib" in hover["result"]["contents"]["value"]
+            tokens, _ = request("textDocument/semanticTokens/full", {"textDocument": {"uri": root.as_uri()}})
+            assert tokens["result"]["data"]
+            notify("$/cancelRequest", {"id": "unknown"})
             events = notify("textDocument/didChange", {
                 "textDocument": {"uri": root.as_uri(), "version": 2}, "contentChanges": [
                     {"range": fix["edits"][0]["range"], "text": fix["edits"][0]["newText"]},

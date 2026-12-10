@@ -26,6 +26,7 @@ public actor LaTeXLanguageServer {
         var source: String
         var parser: LaTeXParser
         var recovery: LaTeXRecoveryTooling
+        var editing: LaTeXEditingFeatures
     }
     private var documents: [URL: Document] = [:]
     private var sessions: [URL: LaTeXProjectSession] = [:]
@@ -70,6 +71,7 @@ public actor LaTeXLanguageServer {
                     "definitionProvider": true, "referencesProvider": true]
                 if renameEnabled { capabilities["renameProvider"] = ["prepareProvider": true] }
                 if quickFixesEnabled { capabilities["codeActionProvider"] = ["codeActionKinds": ["quickfix"]] }
+                capabilities.merge(LSPLanguageFeatures(completion: true, hover: true, semanticTokens: true, completionTriggerCharacters: ["\\", "{", ","]).capabilities) { _, new in new }
                 state = .running
                 return encode([success(id, ["capabilities": capabilities,
                     "serverInfo": ["name": "latex-language-server"]])])
@@ -131,6 +133,28 @@ public actor LaTeXLanguageServer {
                 return encode(await refresh())
             case "textDocument/didSave", "workspace/didChangeWatchedFiles":
                 return encode(await refresh())
+            case "textDocument/completion", "textDocument/hover", "textDocument/semanticTokens/full":
+                guard let id else { return [] }
+                let url = try fileURL(object(params["textDocument"])["uri"])
+                guard let document = documents[url] else { throw Invalid.params }
+                let analysis = contexts.first { $0.1.sources[url] != nil }?.1
+                let result: Data
+                if method == "textDocument/semanticTokens/full" {
+                    let tokens = (syntax[url]?.editing.semanticTokens ?? []) + (analysis?.semanticTokens(in: url) ?? [])
+                    let encoded = SemanticTokenEncoder.encode(tokens, source: document.text, resultID: "latex:\(document.version)")
+                    result = try LSPLanguageFeatures.semanticTokens(encoded, source: document.text)
+                } else {
+                    let offset = try position(params["position"], text: document.text)
+                    if method == "textDocument/completion" {
+                        let items = syntax[url]?.editing.completions(at: offset,
+                            labels: analysis?.completionKeys(citation: false) ?? [], citations: analysis?.completionKeys(citation: true) ?? []) ?? []
+                        result = try LSPLanguageFeatures.completion(items, source: document.text)
+                    } else {
+                        result = try LSPLanguageFeatures.hover(analysis?.hover(in: url, at: offset) ?? syntax[url]?.editing.hover(at: offset), source: document.text)
+                    }
+                }
+                try Task.checkCancellation()
+                return encode([success(id, try JSONSerialization.jsonObject(with: result, options: [.fragmentsAllowed]))])
             case "textDocument/references", "textDocument/prepareRename", "textDocument/rename":
                 guard let id else { return [] }
                 if method != "textDocument/references", !renameEnabled {
@@ -224,6 +248,8 @@ public actor LaTeXLanguageServer {
             default:
                 return id.map { encode([failure($0, -32601, "Method not found: \(method)")]) } ?? []
             }
+        } catch is CancellationError {
+            return id.map { encode([failure($0, -32800, "Request cancelled")]) } ?? []
         } catch let error as ToolingRenameError {
             return id.map { encode([failure($0, -32803, error.reason)]) } ?? []
         } catch {
@@ -351,11 +377,12 @@ public actor LaTeXLanguageServer {
             let replacementLength = text.utf16.count - start - String(after.suffix(suffix)).utf16.count
             let parsed = parser.parse(text, edit: start..<end, replacementLength: replacementLength)
             let recovery = LaTeXRecoveryTooling(parsed)
-            syntax[url] = .init(source: text, parser: parser, recovery: recovery)
+            syntax[url] = .init(source: text, parser: parser, recovery: recovery, editing: .init(source: text, syntax: parsed))
             return recovery.diagnostics
         }
-        let recovery = LaTeXRecoveryTooling(parser.parse(text))
-        syntax[url] = .init(source: text, parser: parser, recovery: recovery)
+        let parsed = parser.parse(text)
+        let recovery = LaTeXRecoveryTooling(parsed)
+        syntax[url] = .init(source: text, parser: parser, recovery: recovery, editing: .init(source: text, syntax: parsed))
         return recovery.diagnostics
     }
 

@@ -47,6 +47,30 @@ public actor LaTeXProjectSession {
             self.includes = includes
         }
 
+        /// Candidate names come from the same include/bibliography closure as
+        /// definitions and rename. Ambiguous keys are never suggested as resolved.
+        public func completionKeys(citation: Bool) -> [String] {
+            (citation ? citations : definitions).filter { $0.value.count == 1 }.keys.sorted()
+        }
+        public func hover(in url: URL, at offset: Int) -> ToolingHover? {
+            guard let binding = binding(in: url, at: offset) else { return nil }
+            return .init(contents: "\(binding.citation ? "Citation" : "Label") \(binding.name) — \(binding.declaration.url.lastPathComponent)",
+                range: SourceLineMap(binding.occurrence.source).toolingRange(.init(binding.occurrence.range.lowerBound, binding.occurrence.range.upperBound)))
+        }
+        public func semanticTokens(in url: URL) -> [LanguageProviderToken] {
+            var result: [LanguageProviderToken] = (commands[url] ?? []).compactMap { command in
+                guard command.name == "\\label" || command.name == "\\ref" || LaTeXProjectSession.citationCommands.contains(command.name) else { return nil }
+                return .init(range: .init(command.range.lowerBound, command.range.upperBound), classification: "variable",
+                             modifiers: command.name == "\\label" ? ["declaration"] : [])
+            }
+            for targets in citations.values {
+                for target in targets where target.url == url {
+                    result.append(.init(range: .init(target.range.lowerBound, target.range.upperBound), classification: "variable", modifiers: ["declaration"]))
+                }
+            }
+            return result
+        }
+
         public func definition(in url: URL, at offset: Int) -> Target? {
             if let command = commands[url]?.first(where: { $0.range.contains(offset) }),
                let target = includes[url]?[command.range.lowerBound] { return target }

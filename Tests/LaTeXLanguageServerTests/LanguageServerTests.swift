@@ -19,7 +19,7 @@ struct LanguageServerTests {
         let capabilities = try #require(result["capabilities"] as? [String: Any])
         #expect(capabilities["positionEncoding"] as? String == "utf-16")
         #expect(capabilities["definitionProvider"] as? Bool == true)
-        #expect(capabilities["completionProvider"] == nil)
+        #expect(capabilities["completionProvider"] != nil)
     }
     private func open(_ server: LaTeXLanguageServer, url: URL, text: String, language: String = "latex") async throws -> [[String: Any]] {
         try await send(server, "textDocument/didOpen", params: ["textDocument": [

@@ -6,7 +6,7 @@ import LaTeXLanguageServer
 struct Runner {
     static func main() async {
         if CommandLine.arguments.dropFirst().contains("--help") {
-            print("latex-language-server [--stdio]\nLSP diagnostics, recovery actions, definitions, references and rename for LaTeX/BibTeX projects. See Docs/LanguageServer.md.")
+            print("latex-language-server [--stdio]\nLSP diagnostics, recovery actions, definitions, references, rename, completion, hover and semantic tokens for LaTeX/BibTeX projects. See Docs/LanguageServer.md.")
             return
         }
         guard CommandLine.arguments.dropFirst().allSatisfy({ $0 == "--stdio" }) else {
