@@ -119,9 +119,10 @@ public struct LaTeXParser: Sendable {
         // synchronizes at the newline so the following prose stays editable.
         var openings: [Int] = []
         var paired = Set<Int>()
-        // Number of unmatched brace openers after each token. A checkpoint
-        // requires zero (see `Checkpoint`).
-        var unmatchedAfter = [Int](repeating: 0, count: tokens.count)
+        // Only reparsed tokens need pairing scratch space. Indices below are
+        // relative to `restart`, avoiding allocation/zeroing for the retained
+        // prefix. Pairing and checkpoint decisions remain unchanged.
+        var unmatchedAfter = [Int](repeating: 0, count: tokens.count - restart)
         for i in restart..<tokens.count {
             let token = tokens[i]
             if token.kind == "open" || token.kind == "format" || (token.kind == "script" && token.lexeme.last == "{") {
@@ -129,7 +130,7 @@ public struct LaTeXParser: Sendable {
             } else if token.kind == "close", let open = openings.popLast() {
                 paired.insert(open)
             }
-            unmatchedAfter[i] = openings.count
+            unmatchedAfter[i - restart] = openings.count
         }
         var stack: [(name: String, end: String, multiline: Bool)] = []
         var mathDepth = 0
@@ -202,7 +203,7 @@ public struct LaTeXParser: Sendable {
             // brace opener. Earlier recoveries that do not depend on later
             // text no longer disable reuse: their repairs are carried by
             // `missing` and restored on resume.
-            if token.kind == "break", stack.isEmpty, unmatchedAfter[index] == 0 {
+            if token.kind == "break", stack.isEmpty, unmatchedAfter[index - restart] == 0 {
                 checkpoints.append(.init(tokens: index + 1, nodes: tree.nodes.count,
                                          missing: tree.missing.count))
             }
