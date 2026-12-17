@@ -3,6 +3,7 @@ import PackageDescription
 
 let package = Package(name: "LaTeX-LanguageKit", platforms: [.macOS(.v13), .iOS(.v16)],
     products: [.library(name: "LaTeXLanguage", targets: ["LaTeXLanguage"]),
+        .library(name: "LaTeXRendering", targets: ["LaTeXRendering"]),
         .executable(name: "latex-grammar-experiment", targets: ["LaTeXGrammarExperiment"]),
         .library(name: "LaTeXLanguageServer", targets: ["LaTeXLanguageServer"]),
         .executable(name: "latex-language-server", targets: ["LaTeXLanguageServerCLI"])],
@@ -22,6 +23,11 @@ let package = Package(name: "LaTeX-LanguageKit", platforms: [.macOS(.v13), .iOS(
         .product(name: "Lexer", package: "Lexer"),
         .product(name: "IncrementalParsing", package: "Incremental-Parsing"),
     ]),
+    // Rendering and its bundled KaTeX runtime are opt-in. Parser and LSP
+    // consumers do not acquire a dependency on JavaScriptCore or preview code.
+    .target(name: "LaTeXRendering", dependencies: ["LaTeXLanguage"],
+        resources: [.copy("Resources/KaTeX")]),
+    .testTarget(name: "LaTeXRenderingTests", dependencies: ["LaTeXRendering"]),
     .target(name: "LaTeXLanguageServer", dependencies: [
         .product(name: "LanguageToolingLSP", package: "Language-Tooling"),
         "LaTeXLanguage",

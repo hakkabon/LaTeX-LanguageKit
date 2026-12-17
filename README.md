@@ -97,3 +97,37 @@ project workflow from an LSP client. It supports UTF-16 document synchronization
 recovery/binding diagnostics and cross-file definition navigation for includes,
 labels and citations. The library product remains independent of the server.
 See [setup, capabilities, root selection and the stdio smoke test](Docs/LanguageServer.md).
+
+## Optional HTML and math conversion
+
+`LaTeXRendering` is an optional product, separate from parser and LSP targets.
+It provides an embeddable HTML body and static MathML using bundled KaTeX 0.19.1.
+Its private bounded cache stores successful and failed formulas. The unchanged
+KaTeX runtime and license live in this product's resource bundle; there is no
+network fetch or browser JavaScript requirement.
+
+```swift
+import LaTeXLanguage
+import LaTeXRendering
+
+let body = LaTeXHTML.render(source) // One-off parsing and conversion.
+// When a consumer already owns incremental syntax:
+let reusedBody = LaTeXHTML.render(source, syntax: syntax)
+let formulas = LaTeXMath.formulas(syntax.nodes[...], source: source as NSString)
+```
+
+Use the source snapshot that produced `syntax`. Formula ranges are UTF-16 source
+coordinates and `nodes` retains the original indices of the supplied slice.
+Consumers own their HTML page shell, security policy, preview scheduling and
+export UI. This is a common-command preview, not a full TeX typesetting engine.
+Unfinished delimiters use parser-owned recovery; untypesettable equations fall
+back to escaped literal MathML text.
+
+macOS app packagers must copy `LaTeX-LanguageKit_LaTeXRendering.bundle` alongside
+other SwiftPM resource bundles into the app's resources. It contains both the
+KaTeX script and its license. SwiftPM executables and iOS consumers use the same
+bundle. Parser-only clients do not link JavaScriptCore or rendering resources.
+
+The rendering product is a local candidate for 0.4.8 until published. Run
+`swift test` for conversion, recovery, source-coordinate, incremental/fresh,
+cache eviction and parser/LSP/experiment regression coverage.
